@@ -38,8 +38,8 @@ public class VillagerLifeTests {
         helper.assertTrue(score(villager, player) == 0, "normal click is not a chat");
 
         player.setShiftKeyDown(true);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD));
-        helper.assertTrue(use(helper, player, villager) == InteractionResult.PASS, "items keep their use");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NAME_TAG));
+        helper.assertTrue(use(helper, player, villager) == InteractionResult.PASS, "name tags keep their use");
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 
         helper.assertTrue(use(helper, player, villager) == InteractionResult.SUCCESS, "sneak click chats");

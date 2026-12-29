@@ -10,14 +10,16 @@ public final class Friendship {
 
     private int score;
     private long lastChatDay;
+    private long lastGiftDay;
 
     public Friendship() {
-        this(0, NEVER);
+        this(0, NEVER, NEVER);
     }
 
-    public Friendship(int score, long lastChatDay) {
+    public Friendship(int score, long lastChatDay, long lastGiftDay) {
         this.score = clamp(score);
         this.lastChatDay = lastChatDay;
+        this.lastGiftDay = lastGiftDay;
     }
 
     /** Only the first chat of each Minecraft day raises the score. Returns the points gained. */
@@ -26,15 +28,31 @@ public final class Friendship {
             return 0;
         }
         lastChatDay = day;
-        int before = score;
-        score = clamp(score + CHAT_GAIN);
-        return score - before;
+        return change(GameCalendar.isFestival(day) ? CHAT_GAIN * 2 : CHAT_GAIN);
+    }
+
+    public boolean canGift(long day) {
+        return day != lastGiftDay;
+    }
+
+    /** One gift counts per day. Returns the change. */
+    public int gift(long day, int points) {
+        if (!canGift(day)) {
+            return 0;
+        }
+        lastGiftDay = day;
+        return change(points);
     }
 
     /** Returns the (negative or zero) change. */
     public int hurt() {
+        return change(-HURT_LOSS);
+    }
+
+    /** Returns how much the score actually moved. */
+    public int change(int points) {
         int before = score;
-        score = clamp(score - HURT_LOSS);
+        score = clamp(score + points);
         return score - before;
     }
 
@@ -44,6 +62,10 @@ public final class Friendship {
 
     public long lastChatDay() {
         return lastChatDay;
+    }
+
+    public long lastGiftDay() {
+        return lastGiftDay;
     }
 
     public String tier() {

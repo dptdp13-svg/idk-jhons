@@ -8,27 +8,38 @@ Built for Minecraft **26.4.1** with Fabric.
 2. Download the Fabric installer from https://fabricmc.net/use/ and run it. Pick version 26.4.1, then **Install**.
 3. Download **Fabric API** for 26.4.1 from https://modrinth.com/mod/fabric-api.
 4. Press the Windows key + R, type `%appdata%\.minecraft` and press Enter. Open the `mods` folder (create it if missing).
-5. Put both files in it: `villager-life-0.1.0.jar` and the Fabric API jar.
+5. Put both files in it: `villager-life-0.2.0.jar` and the Fabric API jar.
 6. Open the launcher, choose the **fabric-loader-26.4.1** profile and press Play.
 
-## Test step 1
-Make a new Creative world with cheats allowed.
+## How to play
+| You want to | Do this |
+|---|---|
+| Chat | Shift + right-click with an empty hand |
+| Give a gift (one a day) | Shift + right-click holding the item |
+| Trade | Normal right-click |
+| See your day, job, bills, partner and quest | `/villagerlife` |
+| Take a job | `/villagerlife job farmer` (or miner, lumberjack, guard) |
+| Claim a house | Stand near a bed, `/villagerlife home` |
+| Pay bills | Carry emeralds, `/villagerlife pay` |
+
+- **Friends** (40+) ask favours and give discounts. **Enemies** raise prices and set you a challenge.
+- **Marriage:** at 70+ friendship, give an adult villager a wedding ring (craft: diamond on top, a gold ingot
+  left and right below it, one more at the bottom middle). Then ring a bell with them and two other villagers nearby.
+- Treat a partner badly (friendship under 10) and they leave.
+- **Jobs** pay 6 emeralds a day: farmer 16 ripe crops, miner 10 ores, lumberjack 20 logs, guard 6 monsters.
+- **House bills** are 8 emeralds a week. Unpaid bills raise prices.
+- **Festivals** come every 10 days and **birthdays** every 30: gifts count double.
+
+## Quick tests
+In a Creative world with cheats, type `/summon villager ~ ~ ~2` three times.
 
 | Do this | You should see |
 |---|---|
-| Type `/summon villager ~ ~ ~2` | A villager with a name above its head |
-| Empty your hand, hold Shift and right-click them | A greeting and `Friendship ...: 2 - Stranger (+2)` |
-| Do it again | Still 2 (only one gain per Minecraft day) |
-| Type `/time add 24000`, then chat again | 4 |
-| Punch them once | A red message, -10 |
-| Save and quit, reopen the world, chat again | The score you had is still there |
+| Chat with one | Greeting, score 2, personality and birthday |
+| Give bread, then give it again | A reaction, then "has had a gift from you today" |
+| Punch one twice, then chat | A lower score and a challenge |
+| `/villagerlife job lumberjack`, then break 20 logs | "Payday!" |
+| Sleep by a bed, `/villagerlife home`, `/time add 168000` | A house bill |
 
-A normal right-click (no Shift) still opens trading for villagers with a job.
-
-## Plan
-1. **Talk and see friendship** (done)
-2. Personalities, likes, dislikes and gifts
-3. Discounts, higher prices, quests and rivals
-4. Marriage between adults
-5. Children by cradle or adoption
-6. Jobs, house, bills, festivals and birthdays
+For marriage, gifts raise friendship by at most one a day: give a gift, `/time add 24000`, and repeat.
+Then get a ring with `/give @s villagerlife:wedding_ring`.

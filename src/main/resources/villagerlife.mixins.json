@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.villagerlife.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["VillagerPriceMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

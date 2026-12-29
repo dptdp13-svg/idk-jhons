@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" D ", "G G", " G "],
+  "key": { "D": "minecraft:diamond", "G": "minecraft:gold_ingot" },
+  "result": { "id": "villagerlife:wedding_ring" }
+}
