@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#14151a">
+<title>My Bots</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <select id="bots" aria-label="Character"></select>
+  <button id="new">New</button>
+  <button id="edit">Edit</button>
+  <button id="clear">Restart</button>
+</header>
+<section id="loader">
+  <select id="model" aria-label="AI model"></select>
+  <button id="load">Load AI</button>
+  <p id="status">Pick a model and tap Load AI. The first time downloads it, so use Wi-Fi.</p>
+</section>
+<main id="chat"></main>
+<form id="composer">
+  <textarea id="input" rows="1" placeholder="Message"></textarea>
+  <button id="send" disabled>Send</button>
+  <button id="stop" type="button" hidden>Stop</button>
+  <button id="redo" type="button" disabled title="New reply">↻</button>
+</form>
+<dialog id="editor">
+  <form method="dialog">
+    <label>Name <input id="f-name" required maxlength="60"></label>
+    <label>Personality and backstory <textarea id="f-persona" rows="6" maxlength="3000"></textarea></label>
+    <label>Opening line <textarea id="f-greeting" rows="2" maxlength="1000"></textarea></label>
+    <menu>
+      <button id="delete" value="delete" formnovalidate>Delete</button>
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button value="save">Save</button>
+    </menu>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
