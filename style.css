@@ -18,3 +18,8 @@ dialog { width: min(92vw, 500px); background: #1b1c23; color: inherit; border: 1
 label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
 menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; margin: 0; }
 #delete { margin-right: auto; }
+@media (max-width: 500px) {
+  header { flex-wrap: wrap; }
+  header #bots { flex-basis: 100%; }
+  header button { flex: 1; }
+}
