@@ -16,7 +16,7 @@ Download the repo, open a terminal in its folder, run `python -m http.server 800
 
 ## Good to know
 
-- Needs WebGPU (a current Chrome).
+- **Graphics chip** models need WebGPU. If your browser does not have it, pick a **Processor** model: it works without, but replies are slower.
 - The first load downloads the model (about 1 to 5 GB). Later loads use the saved copy.
 - Chats and characters are saved in that browser only. Clearing site data erases them. Phone and PC don't sync.
 - Long chats: the bot only remembers the most recent part.

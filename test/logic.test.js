@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MODELS, modelId, buildMessages } from '../logic.js';
+import { MODELS, modelId, buildMessages, defaultModel } from '../logic.js';
 
 const bot = { name: 'Rex', persona: 'A grumpy wizard.' };
 
@@ -28,4 +28,12 @@ test('cuts a single oversized message down to the budget', () => {
   const out = buildMessages(bot, [{ role: 'user', content: 'y'.repeat(100000) }]);
   assert.equal(out.length, 2);
   assert.ok(out[1].content.length < 9000);
+});
+
+test('without a usable graphics chip, falls back to a processor model', () => {
+  assert.equal(defaultModel('hermes3', false), 'cpu1');
+  assert.equal(defaultModel(undefined, false), 'cpu1');
+  assert.equal(defaultModel('cpu3', false), 'cpu3');
+  assert.equal(defaultModel('cpu3', true), 'cpu3');
+  assert.equal(defaultModel(undefined, true), 'hermes3');
 });

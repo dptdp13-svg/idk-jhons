@@ -1,5 +1,5 @@
-import { CreateWebWorkerMLCEngine } from './vendor/web-llm.js';
-import { MODELS, modelId, buildMessages } from './logic.js';
+import { MODELS, buildMessages, defaultModel } from './logic.js';
+import { loadGpu, loadCpu } from './engines.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'mybots-v1';
@@ -55,21 +55,19 @@ function render() {
 async function load() {
   const model = MODELS.find((m) => m.key === $('model').value);
   $('load').disabled = $('model').disabled = true;
-  let worker;
+  $('status').textContent = 'Loading…';
   try {
-    const adapter = await navigator.gpu?.requestAdapter();
-    if (!adapter) throw new Error('This browser has no WebGPU. Update Chrome, and open the page over https or localhost.');
     await navigator.storage?.persist?.();
-    worker = new Worker('worker.js', { type: 'module' });
-    engine = await CreateWebWorkerMLCEngine(worker, modelId(model, adapter.features.has('shader-f16')), {
-      initProgressCallback: (p) => { $('status').textContent = p.text; },
-    });
+    engine = await (model.cpu ? loadCpu : loadGpu)(model, (text) => { $('status').textContent = text; });
     state.model = model.key;
     save();
     $('loader').hidden = true;
   } catch (error) {
-    worker?.terminate();
     $('status').textContent = `Could not load: ${error.message || error}`;
+    if (!model.cpu) {
+      $('model').value = 'cpu1';
+      $('status').textContent += '. I switched to a processor model: tap Load AI again.';
+    }
     $('load').disabled = $('model').disabled = false;
   }
   controls();
@@ -83,12 +81,11 @@ async function reply() {
   busy = true;
   controls();
   try {
-    const stream = await engine.chat.completions.create({ messages, stream: true, temperature: 0.8, max_tokens: 500 });
-    for await (const chunk of stream) {
-      text += chunk.choices[0]?.delta?.content ?? '';
+    await engine.reply(messages, (piece) => {
+      text += piece;
       el.textContent = text || '…';
       $('chat').scrollTop = $('chat').scrollHeight;
-    }
+    });
     if (!text) el.remove();
   } catch (error) {
     el.textContent = `${text}\n[Error: ${error.message || error}. If this keeps happening, reload the page or pick a smaller model.]`;
@@ -118,7 +115,7 @@ $('input').onkeydown = (event) => {
   }
 };
 
-$('stop').onclick = () => engine.interruptGenerate();
+$('stop').onclick = () => engine.stop();
 $('redo').onclick = () => { bot().history.pop(); render(); reply(); };
 $('load').onclick = load;
 $('bots').onchange = () => { state.current = Number($('bots').value); save(); render(); };
@@ -156,6 +153,20 @@ $('editor').onclose = () => {
   render();
 };
 
-$('model').replaceChildren(...MODELS.map((m) => new Option(m.label, m.key, false, m.key === state.model)));
+$('model').replaceChildren(...MODELS.map((m) => new Option(m.label, m.key)));
+$('load').disabled = true;
 render();
-navigator.serviceWorker?.register('sw.js');
+const adapter = await navigator.gpu?.requestAdapter().catch(() => null);
+$('model').value = defaultModel(state.model, !!adapter);
+$('load').disabled = false;
+
+// The service worker adds the headers that let the processor models use several cores.
+// They only apply after a reload, so reload once.
+if (navigator.serviceWorker) {
+  await navigator.serviceWorker.register('sw.js');
+  await navigator.serviceWorker.ready;
+  if (!crossOriginIsolated && !sessionStorage.getItem('reloaded') && !engine) {
+    sessionStorage.setItem('reloaded', '1');
+    location.reload();
+  }
+}
