@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "villagerlife-test",
+  "version": "1.0.0",
+  "name": "Villager Life Tests",
+  "environment": "*",
+  "entrypoints": { "fabric-gametest": ["dev.villagerlife.test.VillagerLifeTests"] }
+}

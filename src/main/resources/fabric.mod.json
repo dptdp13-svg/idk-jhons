@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "villagerlife",
+  "version": "${version}",
+  "name": "Villager Life",
+  "description": "A life sim with your villagers.",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.villagerlife.VillagerLife"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" }
+}
