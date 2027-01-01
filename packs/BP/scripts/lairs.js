@@ -150,11 +150,12 @@ function visit(player, cx, cz) {
     if (y === undefined) return; // not loaded yet, try again later
     if (y === null) return void world.setDynamicProperty(key, "none");
     build(dimension, { x: site.x, y, z: site.z }, site.kind);
-    world.setDynamicProperty(key, PLACES[site.kind] ? "none" : `${site.x},${y},${site.z},${site.kind}`);
+    world.setDynamicProperty(key, `${site.x},${y},${site.z},${site.kind}`);
     return;
   }
   if (saved === "none" || world.getDifficulty() === Difficulty.Peaceful) return;
   const [x, y, z, kind] = String(saved).split(",");
+  if (PLACES[kind]) return; // nothing waits at a loot site
   const p = player.location;
   if (Math.hypot(p.x - Number(x), p.z - Number(z)) > 9 || Math.abs(p.y - Number(y)) > 8) return;
   dimension.spawnEntity(`ah:${kind}`, { x: Number(x) + 0.5, y: Number(y) + 1, z: Number(z) + 0.5 });
