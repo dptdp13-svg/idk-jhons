@@ -1,6 +1,6 @@
 # Original Heroes: a superhero addon for Minecraft Bedrock
 
-60 original superheroes with full suits and two powers each. Version 0.5, not yet tested in the game.
+60 original superheroes with full suits and two powers each. Version 0.6, not yet tested in the game.
 
 ## Install
 Open `dist/OriginalHeroes.mcaddon` on the device that runs Minecraft, then turn on both
@@ -25,16 +25,16 @@ boss defeat, and everyone within 48 blocks gets the credit.
 
 | Villain | Health | Lair | Signal recipe |
 |---|---|---|---|
-| Ironmaw | 300 | keep | 3 iron block, 1 redstone block, 1 anvil |
-| Madame Static | 280 | spires | 2 copper block, 1 lightning rod, 1 redstone block, 1 diamond |
-| The Frost Baron | 400 | tower | 4 blue ice, 1 diamond block |
-| The Hollow Choir | 500 | spires | 3 soul sand, 1 echo shard, 1 netherite scrap |
-| Mother Mire | 350 | shrine | 2 mud, 1 slime, 1 fermented spider eye, 1 diamond |
-| Captain Brine | 320 | arena | 2 prismarine, 1 nautilus shell, 1 gold block, 1 diamond |
-| Cinder Colossus | 550 | arena | 3 magma, 2 blaze rod, 1 netherite scrap |
-| The Dune Tyrant | 420 | shrine | 2 sandstone, 1 gold block, 1 emerald block, 1 diamond |
-| The Clockwork Judge | 480 | tower | 1 clock, 3 copper block, 1 echo shard |
-| The Unmaker | 900 | keep | 1 nether star, 2 netherite ingot, 2 crying obsidian, 1 echo shard |
+| Ironmaw | 300 | Foundry fortress | 3 iron block, 1 redstone block, 1 anvil |
+| Madame Static | 280 | Storm laboratory | 2 copper block, 1 lightning rod, 1 redstone block, 1 diamond |
+| The Frost Baron | 400 | Ice palace | 4 blue ice, 1 diamond block |
+| The Hollow Choir | 500 | Ruined cathedral | 3 soul sand, 1 echo shard, 1 netherite scrap |
+| Mother Mire | 350 | Bog tree | 2 mud, 1 slime, 1 fermented spider eye, 1 diamond |
+| Captain Brine | 320 | Shipwreck | 2 prismarine, 1 nautilus shell, 1 gold block, 1 diamond |
+| Cinder Colossus | 550 | Volcano crater | 3 magma, 2 blaze rod, 1 netherite scrap |
+| The Dune Tyrant | 420 | Pyramid | 2 sandstone, 1 gold block, 1 emerald block, 1 diamond |
+| The Clockwork Judge | 480 | Clock tower | 1 clock, 3 copper block, 1 echo shard |
+| The Unmaker | 900 | Claw throne | 1 nether star, 2 netherite ingot, 2 crying obsidian, 1 echo shard |
 
 ## Structures
 Villain lairs and hero outposts appear as you explore the overworld, at most one per 320 x 320

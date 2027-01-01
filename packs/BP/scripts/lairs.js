@@ -1,7 +1,7 @@
 // Villain lairs and hero outposts appear in the overworld as players explore.
 import { world, system, BlockVolume, ItemStack, Difficulty } from "@minecraft/server";
 import { VILLAINS } from "./villaindata.js";
-import { layout, CHEST, OUTPOST, RADIUS, HEIGHT } from "./layouts.js";
+import { layout, CHEST, RADIUS, HEIGHT } from "./layouts.js";
 
 const CELL = 320; // one structure at most per cell of this many blocks
 const FAR = 1500; // The Unmaker only lives beyond this distance from spawn
@@ -71,11 +71,19 @@ function loot(kind) {
     ...villain.recipe.slice(0, 2).map((item) => [`minecraft:${item}`, 1])];
 }
 
+/** Builds over several ticks so large structures do not stall the game. */
 export function build(dimension, at, kind) {
-  const spec = kind === "outpost" ? OUTPOST : VILLAINS.find((v) => v.id === kind).lair;
-  for (const [x1, y1, z1, x2, y2, z2, block] of layout(spec)) {
-    dimension.fillBlocks(new BlockVolume(
-      { x: at.x + x1, y: at.y + y1, z: at.z + z1 }, { x: at.x + x2, y: at.y + y2, z: at.z + z2 }), block);
+  system.runJob(construct(dimension, at, kind));
+}
+
+function* construct(dimension, at, kind) {
+  let count = 0;
+  for (const [x1, y1, z1, x2, y2, z2, block] of layout(kind)) {
+    try {
+      dimension.fillBlocks(new BlockVolume(
+        { x: at.x + x1, y: at.y + y1, z: at.z + z1 }, { x: at.x + x2, y: at.y + y2, z: at.z + z2 }), block);
+    } catch (error) { console.warn(`lair ${kind}: ${block}: ${error}`); }
+    if (++count % 40 === 0) yield;
   }
   const where = { x: at.x + CHEST.x, y: at.y + CHEST.y, z: at.z + CHEST.z };
   dimension.setBlockType(where, "minecraft:chest");
@@ -94,7 +102,8 @@ function visit(player, cx, cz) {
   const dimension = player.dimension;
   if (saved === undefined) {
     const site = plan(cx, cz);
-    if (Math.hypot(player.location.x - site.x, player.location.z - site.z) > 72) return;
+    const distance = Math.hypot(player.location.x - site.x, player.location.z - site.z);
+    if (distance > 80 || distance < RADIUS + 8) return; // never build on top of someone
     if (nearSpawn(player, site)) return void world.setDynamicProperty(key, "none");
     const y = survey(dimension, site.x, site.z);
     if (y === undefined) return; // not loaded yet, try again later

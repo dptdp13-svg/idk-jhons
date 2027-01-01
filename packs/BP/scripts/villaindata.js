@@ -28,13 +28,6 @@ export const VILLAINS = [
     "loot": {
       "diamond": 6,
       "netherite_scrap": 2
-    },
-    "lair": {
-      "style": "keep",
-      "floor": "minecraft:smooth_stone",
-      "wall": "minecraft:deepslate_bricks",
-      "accent": "minecraft:iron_bars",
-      "light": "minecraft:lantern"
     }
   },
   {
@@ -65,13 +58,6 @@ export const VILLAINS = [
     "loot": {
       "diamond": 8,
       "emerald": 16
-    },
-    "lair": {
-      "style": "spires",
-      "floor": "minecraft:cut_copper",
-      "wall": "minecraft:oxidized_copper",
-      "accent": "minecraft:lightning_rod",
-      "light": "minecraft:sea_lantern"
     }
   },
   {
@@ -103,13 +89,6 @@ export const VILLAINS = [
     "loot": {
       "diamond": 10,
       "netherite_scrap": 3
-    },
-    "lair": {
-      "style": "tower",
-      "floor": "minecraft:packed_ice",
-      "wall": "minecraft:blue_ice",
-      "accent": "minecraft:snow",
-      "light": "minecraft:sea_lantern"
     }
   },
   {
@@ -141,13 +120,6 @@ export const VILLAINS = [
     "loot": {
       "netherite_ingot": 1,
       "echo_shard": 4
-    },
-    "lair": {
-      "style": "spires",
-      "floor": "minecraft:soul_soil",
-      "wall": "minecraft:polished_blackstone_bricks",
-      "accent": "minecraft:iron_bars",
-      "light": "minecraft:soul_lantern"
     }
   },
   {
@@ -179,13 +151,6 @@ export const VILLAINS = [
     "loot": {
       "diamond": 7,
       "slime_ball": 24
-    },
-    "lair": {
-      "style": "shrine",
-      "floor": "minecraft:mud",
-      "wall": "minecraft:mud_bricks",
-      "accent": "minecraft:moss_block",
-      "light": "minecraft:shroomlight"
     }
   },
   {
@@ -217,13 +182,6 @@ export const VILLAINS = [
     "loot": {
       "diamond": 7,
       "heart_of_the_sea": 1
-    },
-    "lair": {
-      "style": "arena",
-      "floor": "minecraft:prismarine",
-      "wall": "minecraft:dark_prismarine",
-      "accent": "minecraft:iron_bars",
-      "light": "minecraft:sea_lantern"
     }
   },
   {
@@ -255,13 +213,6 @@ export const VILLAINS = [
     "loot": {
       "netherite_scrap": 4,
       "blaze_rod": 12
-    },
-    "lair": {
-      "style": "arena",
-      "floor": "minecraft:polished_blackstone_bricks",
-      "wall": "minecraft:nether_brick",
-      "accent": "minecraft:magma",
-      "light": "minecraft:shroomlight"
     }
   },
   {
@@ -293,13 +244,6 @@ export const VILLAINS = [
     "loot": {
       "diamond": 10,
       "emerald": 24
-    },
-    "lair": {
-      "style": "shrine",
-      "floor": "minecraft:sandstone",
-      "wall": "minecraft:chiseled_sandstone",
-      "accent": "minecraft:cut_sandstone",
-      "light": "minecraft:glowstone"
     }
   },
   {
@@ -331,13 +275,6 @@ export const VILLAINS = [
     "loot": {
       "netherite_ingot": 1,
       "diamond": 12
-    },
-    "lair": {
-      "style": "tower",
-      "floor": "minecraft:quartz_bricks",
-      "wall": "minecraft:cut_copper",
-      "accent": "minecraft:iron_bars",
-      "light": "minecraft:glowstone"
     }
   },
   {
@@ -373,13 +310,6 @@ export const VILLAINS = [
     "loot": {
       "nether_star": 1,
       "netherite_ingot": 4
-    },
-    "lair": {
-      "style": "keep",
-      "floor": "minecraft:obsidian",
-      "wall": "minecraft:crying_obsidian",
-      "accent": "minecraft:iron_bars",
-      "light": "minecraft:soul_lantern"
     }
   }
 ];
