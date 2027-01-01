@@ -1,0 +1,317 @@
+import { world, system, ItemStack, ItemLockMode } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
+import { HEROES } from "./roster.js";
+
+const SLOTS = { Head: "helmet", Chest: "chest", Legs: "legs", Feet: "boots" };
+const BY_ID = new Map(HEROES.map((h) => [h.id, h]));
+const IGNORE = ["minecraft:item", "minecraft:xp_orb", "minecraft:armor_stand",
+  "minecraft:villager_v2", "minecraft:wandering_trader", "minecraft:player",
+  "minecraft:arrow", "minecraft:painting"];
+
+const cooldowns = new Map(); // "playerId:slot:heroId" -> tick when ready
+const flying = new Set(); // player ids
+const history = new Map(); // player id -> recent positions, for rewind
+
+/** The hero whose full suit the player is wearing, if any. */
+function heroOf(player) {
+  const gear = player.getComponent("minecraft:equippable");
+  const chest = gear?.getEquipment("Chest")?.typeId;
+  const id = chest?.match(/^ah:(.+)_chest$/)?.[1];
+  if (!id) return undefined;
+  const full = Object.entries(SLOTS).every(
+    ([slot, piece]) => gear.getEquipment(slot)?.typeId === `ah:${id}_${piece}`);
+  return full ? BY_ID.get(id) : undefined;
+}
+
+function stow(player, stack) {
+  const left = player.getComponent("minecraft:inventory").container.addItem(stack);
+  if (left) player.dimension.spawnItem(left, player.location);
+}
+
+function ensureItem(player, typeId) {
+  const box = player.getComponent("minecraft:inventory").container;
+  for (let i = 0; i < box.size; i++) if (box.getItem(i)?.typeId === typeId) return;
+  stow(player, new ItemStack(typeId));
+}
+
+function clearPowers(player, hero) {
+  flying.delete(player.id);
+  for (const [effect] of hero.passives) player.removeEffect(effect);
+}
+
+function suitDown(player) {
+  const gear = player.getComponent("minecraft:equippable");
+  const hero = heroOf(player);
+  if (hero) clearPowers(player, hero);
+  for (const slot of Object.keys(SLOTS)) {
+    if (gear.getEquipment(slot)?.typeId.startsWith("ah:")) gear.setEquipment(slot, undefined);
+  }
+}
+
+function suitUp(player, hero) {
+  suitDown(player);
+  const gear = player.getComponent("minecraft:equippable");
+  for (const [slot, piece] of Object.entries(SLOTS)) {
+    const worn = gear.getEquipment(slot);
+    if (worn) stow(player, worn); // never destroy the player's own armour
+    const stack = new ItemStack(`ah:${hero.id}_${piece}`);
+    stack.lockMode = ItemLockMode.slot;
+    stack.keepOnDeath = true;
+    gear.setEquipment(slot, stack);
+  }
+  ensureItem(player, "ah:power");
+  player.playSound("random.levelup");
+  player.sendMessage(`§6${hero.name}§r: use the Power Core for §b${hero.primary.label}§r, ` +
+    `sneak and use it for §b${hero.secondary.label}§r.`);
+}
+
+async function openDossier(player) {
+  const form = new ActionFormData().title("Hero Dossier").body("Choose who you are today.");
+  for (const hero of HEROES) form.button(`${hero.name}\n§8${hero.primary.label} / ${hero.secondary.label}`);
+  form.button("§4Take off the suit");
+  const reply = await form.show(player);
+  if (reply.canceled || reply.selection === undefined) return;
+  const hero = HEROES[reply.selection];
+  if (!hero) return suitDown(player);
+  const card = await new ActionFormData().title(hero.name)
+    .body(`${hero.tagline}\n\n§bPower:§r ${hero.primary.label}\n§bSneak power:§r ${hero.secondary.label}`)
+    .button("Suit up").button("Back").show(player);
+  if (card.selection === 0) suitUp(player, hero);
+  else if (card.selection === 1) openDossier(player);
+}
+
+// ---- abilities -------------------------------------------------------------
+
+function particle(dimension, id, at) {
+  try { dimension.spawnParticle(id, at); } catch { /* unloaded chunk */ }
+}
+
+function along(from, dir, distance) {
+  return { x: from.x + dir.x * distance, y: from.y + dir.y * distance, z: from.z + dir.z * distance };
+}
+
+function nearby(player, radius) {
+  return player.dimension.getEntities({ location: player.location, maxDistance: radius, excludeTypes: IGNORE });
+}
+
+function hurt(target, amount, player) {
+  target.applyDamage(amount, { cause: "entityAttack", damagingEntity: player });
+}
+
+function shove(target, from, strength, up) {
+  const dx = target.location.x - from.x, dz = target.location.z - from.z;
+  const len = Math.hypot(dx, dz) || 1;
+  try { target.applyKnockback({ x: (dx / len) * strength, z: (dz / len) * strength }, up); } catch { /* immovable */ }
+}
+
+function firstTarget(player, range) {
+  return player.getEntitiesFromViewDirection({ maxDistance: range, excludeTypes: IGNORE })[0];
+}
+
+function beam(player, ability, length) {
+  const eye = player.getHeadLocation(), dir = player.getViewDirection();
+  for (let i = 1; i < length; i += 0.8) particle(player.dimension, ability.particle, along(eye, dir, i));
+}
+
+function ring(player, ability) {
+  const { x, y, z } = player.location;
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2, r = ability.radius * 0.7;
+    particle(player.dimension, ability.particle, { x: x + Math.cos(a) * r, y: y + 0.5, z: z + Math.sin(a) * r });
+  }
+}
+
+const softLanding = (player, seconds) =>
+  player.addEffect("slow_falling", seconds * 20, { showParticles: false });
+
+// Each ability returns false when it did nothing, so no cooldown is charged.
+const ABILITIES = {
+  bolt(player, a) {
+    const hit = firstTarget(player, a.range);
+    beam(player, a, hit?.distance ?? a.range);
+    player.playSound("mob.blaze.shoot");
+    if (!hit) return true;
+    hurt(hit.entity, a.damage, player);
+    if (!hit.entity.isValid) return true;
+    if (a.fire) hit.entity.setOnFire(a.fire, true);
+    if (a.slow) hit.entity.addEffect("slowness", a.slow * 20, { amplifier: 3 });
+    return true;
+  },
+  drain(player, a) {
+    const hit = firstTarget(player, a.range);
+    if (!hit) return false;
+    beam(player, a, hit.distance);
+    hurt(hit.entity, a.damage, player);
+    const health = player.getComponent("minecraft:health");
+    health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + a.heal));
+    return true;
+  },
+  smash(player, a) {
+    for (const e of nearby(player, a.radius)) {
+      hurt(e, a.damage, player);
+      if (e.isValid) shove(e, player.location, a.push, 0.6);
+    }
+    ring(player, a);
+    player.playSound("random.explode");
+    return true;
+  },
+  wave(player, a) { return ABILITIES.smash(player, a); },
+  freeze(player, a) {
+    for (const e of nearby(player, a.radius)) {
+      e.addEffect("slowness", a.duration * 20, { amplifier: 5 });
+      e.addEffect("weakness", a.duration * 20, { amplifier: 1 });
+      hurt(e, a.damage, player);
+    }
+    ring(player, a);
+    player.playSound("random.glass");
+    return true;
+  },
+  dash(player, a) {
+    const dir = player.getViewDirection();
+    player.applyKnockback({ x: dir.x * a.force, z: dir.z * a.force }, 0.25);
+    for (let i = 1; i <= 8; i++) particle(player.dimension, a.particle, along(player.location, dir, i));
+    for (const e of nearby(player, 4)) hurt(e, a.damage, player);
+    return true;
+  },
+  leap(player, a) {
+    const dir = player.getViewDirection();
+    player.applyKnockback({ x: dir.x * a.force, z: dir.z * a.force }, a.up);
+    softLanding(player, 5);
+    return true;
+  },
+  grapple(player, a) {
+    const hit = player.getBlockFromViewDirection({ maxDistance: a.range });
+    if (!hit) return false;
+    const to = hit.block.location, from = player.location;
+    const dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z;
+    player.applyKnockback({ x: dx * 0.16, z: dz * 0.16 }, Math.min(2, Math.max(0.4, dy * 0.12 + 0.4)));
+    softLanding(player, 5);
+    player.playSound("random.bow");
+    return true;
+  },
+  blink(player, a) {
+    const eye = player.getHeadLocation(), dir = player.getViewDirection();
+    const wall = player.getBlockFromViewDirection({ maxDistance: a.range });
+    const reach = wall
+      ? Math.hypot(wall.block.x - eye.x, wall.block.y - eye.y, wall.block.z - eye.z) - 1.5
+      : a.range;
+    for (let d = reach; d >= 2; d -= 1) {
+      if (player.tryTeleport(along(player.location, dir, d), { checkForBlocks: true })) {
+        player.playSound("mob.endermen.portal");
+        return true;
+      }
+    }
+    return false;
+  },
+  vanish(player, a) {
+    player.addEffect("invisibility", a.duration * 20, { showParticles: false });
+    player.addEffect("speed", a.duration * 20, { amplifier: 2, showParticles: false });
+    return true;
+  },
+  shield(player, a) {
+    player.addEffect("resistance", a.duration * 20, { amplifier: 3 });
+    player.addEffect("absorption", a.duration * 20, { amplifier: 2 });
+    return true;
+  },
+  heal(player, a) {
+    const allies = player.dimension.getPlayers({ location: player.location, maxDistance: a.radius });
+    for (const p of allies) p.addEffect("regeneration", 100, { amplifier: 2 });
+    player.playSound("random.orb");
+    return true;
+  },
+  lightning(player, a) {
+    const target = firstTarget(player, a.range)?.entity.location
+      ?? player.getBlockFromViewDirection({ maxDistance: a.range })?.block.location;
+    if (!target) return false;
+    player.dimension.spawnEntity("minecraft:lightning_bolt", target);
+    return true;
+  },
+  rewind(player, a) {
+    const past = history.get(player.id)?.[0];
+    if (!past || past.dimension !== player.dimension.id) return false;
+    player.teleport(past.location);
+    const health = player.getComponent("minecraft:health");
+    health.setCurrentValue(Math.min(health.effectiveMax, Math.max(health.currentValue, past.health)));
+    player.playSound("mob.endermen.portal");
+    return true;
+  },
+  flight(player) {
+    if (flying.delete(player.id)) {
+      softLanding(player, 8);
+      player.onScreenDisplay.setActionBar("Flight off");
+    } else {
+      flying.add(player.id);
+      player.onScreenDisplay.setActionBar("Flight on: look to steer, sneak to hover");
+    }
+    return true;
+  },
+};
+
+function usePower(player) {
+  const hero = heroOf(player);
+  if (!hero) {
+    player.onScreenDisplay.setActionBar("Suit up with the Hero Dossier first");
+    return;
+  }
+  const slot = player.isSneaking ? "secondary" : "primary";
+  const ability = hero[slot];
+  const key = `${player.id}:${slot}:${hero.id}`;
+  const wait = (cooldowns.get(key) ?? 0) - system.currentTick;
+  if (wait > 0) {
+    player.onScreenDisplay.setActionBar(`${ability.label}: ${Math.ceil(wait / 20)}s`);
+    return;
+  }
+  if (ABILITIES[ability.type](player, ability) === false) return;
+  cooldowns.set(key, system.currentTick + ability.cooldown * 20);
+  if (ability.type !== "flight") player.onScreenDisplay.setActionBar(`§b${ability.label}`);
+}
+
+// ---- events ----------------------------------------------------------------
+
+world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
+  if (itemStack.typeId === "ah:dossier") openDossier(source);
+  else if (itemStack.typeId === "ah:power") usePower(source);
+});
+
+world.afterEvents.playerSpawn.subscribe(({ player }) => {
+  if (player.getDynamicProperty("ah:welcomed")) return;
+  player.setDynamicProperty("ah:welcomed", true);
+  ensureItem(player, "ah:dossier");
+});
+
+world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+  flying.delete(playerId);
+  history.delete(playerId);
+});
+
+// Passive powers, and position history for rewind.
+system.runInterval(() => {
+  for (const player of world.getAllPlayers()) {
+    const hero = heroOf(player);
+    if (!hero) {
+      flying.delete(player.id);
+      continue;
+    }
+    for (const [effect, amplifier] of /** @type {[string, number][]} */ (hero.passives)) {
+      // 300 ticks, refreshed every second, so night vision never flickers
+      player.addEffect(effect, 300, { amplifier, showParticles: false });
+    }
+    if (hero.secondary.type === "rewind") {
+      const trail = history.get(player.id) ?? [];
+      trail.push({ location: player.location, dimension: player.dimension.id,
+        health: player.getComponent("minecraft:health").currentValue });
+      while (trail.length > hero.secondary.seconds) trail.shift();
+      history.set(player.id, trail);
+    }
+  }
+}, 20);
+
+system.runInterval(() => {
+  for (const player of world.getAllPlayers()) {
+    if (!flying.has(player.id)) continue;
+    const dir = player.getViewDirection();
+    const speed = player.isSneaking ? 0 : 0.9;
+    player.applyKnockback({ x: dir.x * speed, z: dir.z * speed }, player.isSneaking ? 0.05 : dir.y * 0.7 + 0.08);
+    softLanding(player, 2);
+  }
+}, 2);
