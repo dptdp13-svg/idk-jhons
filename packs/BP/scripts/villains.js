@@ -51,6 +51,35 @@ const MOVES = {
     const health = boss.getComponent("minecraft:health");
     health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + 20));
   },
+  venom(boss, targets) {
+    for (const p of targets) {
+      particle(boss.dimension, "minecraft:villager_happy", p.location);
+      p.addEffect("poison", 100, { amplifier: 1 });
+    }
+    line(boss, targets[0].location, "minecraft:villager_happy");
+    hurt(targets[0], 4, boss);
+  },
+  burn(boss, targets) {
+    for (const p of targets) {
+      line(boss, p.location, "minecraft:basic_flame_particle");
+      p.setOnFire(5, true);
+      hurt(p, 4, boss);
+    }
+  },
+  blind(boss, targets) {
+    for (const p of targets) {
+      p.addEffect("blindness", 80);
+      p.addEffect("hunger", 120, { amplifier: 1 });
+      hurt(p, 3, boss);
+    }
+  },
+  lift(boss, targets) {
+    for (const p of targets) {
+      p.addEffect("levitation", 60, { amplifier: 2 });
+      particle(boss.dimension, "minecraft:endrod", p.location);
+      hurt(p, 4, boss);
+    }
+  },
   blink(boss, targets) {
     const p = targets[0], dir = p.getViewDirection();
     boss.tryTeleport({ x: p.location.x - dir.x * 2, y: p.location.y, z: p.location.z - dir.z * 2 }, { checkForBlocks: true });

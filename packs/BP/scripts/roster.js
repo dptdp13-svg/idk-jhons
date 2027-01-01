@@ -638,7 +638,7 @@ export const HEROES = [
       },
       "items": {
         "blaze_rod": 24,
-        "magma_block": 32
+        "magma": 32
       }
     }
   },

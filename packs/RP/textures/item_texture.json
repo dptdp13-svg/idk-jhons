@@ -740,6 +740,21 @@
     "ah_hollowchoir_signal": {
       "textures": "textures/items/ah_hollowchoir_signal"
     },
+    "ah_mothermire_signal": {
+      "textures": "textures/items/ah_mothermire_signal"
+    },
+    "ah_captainbrine_signal": {
+      "textures": "textures/items/ah_captainbrine_signal"
+    },
+    "ah_cindercolossus_signal": {
+      "textures": "textures/items/ah_cindercolossus_signal"
+    },
+    "ah_dunetyrant_signal": {
+      "textures": "textures/items/ah_dunetyrant_signal"
+    },
+    "ah_clockworkjudge_signal": {
+      "textures": "textures/items/ah_clockworkjudge_signal"
+    },
     "ah_unmaker_signal": {
       "textures": "textures/items/ah_unmaker_signal"
     }

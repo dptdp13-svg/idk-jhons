@@ -3,6 +3,7 @@ import { ActionFormData } from "@minecraft/server-ui";
 import { HEROES } from "./roster.js";
 import { VILLAINS } from "./villaindata.js";
 import { summonVillain } from "./villains.js";
+import "./lairs.js";
 
 const SLOTS = { Head: "helmet", Chest: "chest", Legs: "legs", Feet: "boots" };
 const BY_ID = new Map(HEROES.map((h) => [h.id, h]));

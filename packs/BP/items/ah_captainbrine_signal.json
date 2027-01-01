@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ah:captainbrine_signal",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ah_captainbrine_signal",
+      "minecraft:display_name": {
+        "value": "Captain Brine Signal"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

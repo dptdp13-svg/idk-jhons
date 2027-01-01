@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ah:cindercolossus_signal"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:magma"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:magma"
+      },
+      {
+        "item": "minecraft:magma"
+      },
+      {
+        "item": "minecraft:magma"
+      },
+      {
+        "item": "minecraft:blaze_rod"
+      },
+      {
+        "item": "minecraft:blaze_rod"
+      },
+      {
+        "item": "minecraft:netherite_scrap"
+      }
+    ],
+    "result": {
+      "item": "ah:cindercolossus_signal"
+    }
+  }
+}

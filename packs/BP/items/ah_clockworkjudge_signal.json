@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ah:clockworkjudge_signal",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ah_clockworkjudge_signal",
+      "minecraft:display_name": {
+        "value": "The Clockwork Judge Signal"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

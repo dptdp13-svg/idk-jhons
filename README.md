@@ -1,6 +1,6 @@
 # Original Heroes: a superhero addon for Minecraft Bedrock
 
-60 original superheroes with full suits and two powers each. Version 0.4, not yet tested in the game.
+60 original superheroes with full suits and two powers each. Version 0.5, not yet tested in the game.
 
 ## Install
 Open `dist/OriginalHeroes.mcaddon` on the device that runs Minecraft, then turn on both
@@ -19,17 +19,34 @@ Threadrunner can also climb walls: face the wall and hold jump.
 Powers hit mobs, not players or villagers.
 
 ## Villain bosses
-Craft a signal at a crafting table (any arrangement), hold it and use it. Do not play on
-Peaceful. Below half health a boss gets faster. Every Legend hero needs a boss defeat, and
-everyone within 48 blocks gets the credit.
+Craft a signal at a crafting table (any arrangement), hold it and use it, or find the villain's
+lair. Do not play on Peaceful. Below half health a boss gets faster. Every Legend hero needs a
+boss defeat, and everyone within 48 blocks gets the credit.
 
-| Villain | Health | Signal recipe |
-|---|---|---|
-| Ironmaw | 300 | 3 iron block, 1 redstone block, 1 anvil |
-| Madame Static | 280 | 2 copper block, 1 lightning rod, 1 redstone block, 1 diamond |
-| The Frost Baron | 400 | 4 blue ice, 1 diamond block |
-| The Hollow Choir | 500 | 3 soul sand, 1 echo shard, 1 netherite scrap |
-| The Unmaker | 900 | 1 nether star, 2 netherite ingot, 2 crying obsidian, 1 echo shard |
+| Villain | Health | Lair | Signal recipe |
+|---|---|---|---|
+| Ironmaw | 300 | keep | 3 iron block, 1 redstone block, 1 anvil |
+| Madame Static | 280 | spires | 2 copper block, 1 lightning rod, 1 redstone block, 1 diamond |
+| The Frost Baron | 400 | tower | 4 blue ice, 1 diamond block |
+| The Hollow Choir | 500 | spires | 3 soul sand, 1 echo shard, 1 netherite scrap |
+| Mother Mire | 350 | shrine | 2 mud, 1 slime, 1 fermented spider eye, 1 diamond |
+| Captain Brine | 320 | arena | 2 prismarine, 1 nautilus shell, 1 gold block, 1 diamond |
+| Cinder Colossus | 550 | arena | 3 magma, 2 blaze rod, 1 netherite scrap |
+| The Dune Tyrant | 420 | shrine | 2 sandstone, 1 gold block, 1 emerald block, 1 diamond |
+| The Clockwork Judge | 480 | tower | 1 clock, 3 copper block, 1 echo shard |
+| The Unmaker | 900 | keep | 1 nether star, 2 netherite ingot, 2 crying obsidian, 1 echo shard |
+
+## Structures
+Villain lairs and hero outposts appear as you explore the overworld, at most one per 320 x 320
+blocks. Walk into the middle of a lair and its villain appears. Each has a loot chest; outposts
+hold a Hero Dossier and supplies. They only build on natural, fairly flat ground away from spawn,
+but **back up a world you care about first**.
+
+To place one beside you for testing (cheats on):
+
+```
+/scriptevent ah:build ironmaw
+```
 
 ## Roster
 | Hero | Tier | Powers | Defeat | Bring |
@@ -47,7 +64,7 @@ everyone within 48 blocks gets the credit.
 | Sgt. Sparrow | Rookie | Flare Shot / Scout Hop | 20 zombie | 24 iron ingot |
 | Patchwork | Rookie | Thread Pull / Stitch Up | 20 skeleton | 48 copper ingot |
 | Gearfist | Rookie | Gear Slam / Piston Rush | 20 spider | 8 emerald |
-| Cinderwing | Veteran | Ember Lance / Flame Flight | 40 blaze | 24 blaze rod, 32 magma block |
+| Cinderwing | Veteran | Ember Lance / Flame Flight | 40 blaze | 24 blaze rod, 32 magma |
 | Tidewarden | Veteran | Riptide / Sea Mend | 40 drowned, 10 guardian | 4 nautilus shell |
 | Volt Courier | Veteran | Arc Dash / Called Strike | 40 creeper | 32 gold ingot, 8 redstone block |
 | Frostbell | Veteran | Cold Note / Winter Chorus | 30 stray | 32 blue ice, 24 amethyst shard |

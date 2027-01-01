@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ah:captainbrine_signal"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:prismarine"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:prismarine"
+      },
+      {
+        "item": "minecraft:prismarine"
+      },
+      {
+        "item": "minecraft:nautilus_shell"
+      },
+      {
+        "item": "minecraft:gold_block"
+      },
+      {
+        "item": "minecraft:diamond"
+      }
+    ],
+    "result": {
+      "item": "ah:captainbrine_signal"
+    }
+  }
+}

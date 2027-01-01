@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ah:cindercolossus_signal",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ah_cindercolossus_signal",
+      "minecraft:display_name": {
+        "value": "Cinder Colossus Signal"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}
