@@ -6,7 +6,7 @@ export const handlers = {}; export const intervals = []; export const players = 
 const sig = (n) => ({ subscribe: (f) => { const prev = handlers[n]; handlers[n] = prev ? (e) => { prev(e); f(e); } : f; } });
 export const store = {};
 export const system = { afterEvents: { scriptEventReceive: sig('script') }, currentTick: 0, runInterval: (f) => intervals.push(f), runTimeout: (f) => f(), runJob: (g) => { for (const _ of g); } };
-export const world = { getDynamicProperty: (k) => store[k], setDynamicProperty: (k, v) => { store[k] = v; }, getDefaultSpawnLocation: () => ({ x: 1e7, y: 64, z: 1e7 }), getDifficulty: () => 'Normal', afterEvents: { itemUse: sig("use"), playerSpawn: sig("spawn"), playerLeave: sig("leave"), entityDie: sig("die") }, getAllPlayers: () => players, getAbsoluteTime: () => system.currentTick, sendMessage(){}, getDimension: (id) => dims[id] };
+export const world = { getDynamicProperty: (k) => store[k], setDynamicProperty: (k, v) => { store[k] = v; }, getDefaultSpawnLocation: () => ({ x: 1e7, y: 64, z: 1e7 }), getDifficulty: () => 'Normal', afterEvents: { itemUse: sig("use"), playerSpawn: sig("spawn"), playerLeave: sig("leave"), entityHurt: sig("hurt"), entityDie: sig("die") }, getAllPlayers: () => players, getAbsoluteTime: () => system.currentTick, sendMessage(){}, getDimension: (id) => dims[id] };
 export const dims = {};
 for (const id of ['overworld','nether','the_end']) dims[id] = { getEntities: () => [], getPlayers: () => [] };
 export class BlockVolume { constructor(a, b) { this.a = a; this.b = b; } }
@@ -142,3 +142,15 @@ explorer.location = { x: place.x, y: 71, z: place.z }; scan();
 assert.equal(spawned.length, 0);
 assert(L.nearestSites(explorer).some((x) => x.kind === place.kind && x.built && x.distance === 0));
 console.log("loot site tracked OK:", place.kind);
+
+// a mob that burns to death still counts for whoever hit it last, but not for long
+const burnt = (id) => ({ id, typeId: "minecraft:zombie", location: p0, dimension: dim });
+const before = Number(props["ah:kills:zombie"] ?? 0);
+s.handlers.hurt({ hurtEntity: burnt("z1"), damageSource: { damagingEntity: player } });
+s.handlers.die({ deadEntity: burnt("z1"), damageSource: {} });
+assert.equal(props["ah:kills:zombie"], before + 1);
+s.handlers.hurt({ hurtEntity: burnt("z2"), damageSource: { damagingEntity: player } });
+s.system.currentTick += 500;
+s.handlers.die({ deadEntity: burnt("z2"), damageSource: {} });
+assert.equal(props["ah:kills:zombie"], before + 1);
+console.log("burn kills counted OK");

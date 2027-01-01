@@ -490,13 +490,31 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   else summonVillain(source, itemStack.typeId);
 });
 
+// Fire and falls do not name a killer, so remember who hit each hunted mob last.
+const lastHit = new Map(); // mob id -> { player, tick }
+world.afterEvents.entityHurt.subscribe(({ hurtEntity, damageSource }) => {
+  const by = damageSource.damagingEntity;
+  if (by?.typeId !== "minecraft:player") return;
+  try {
+    if (HUNTED.has(hurtEntity.typeId.replace("minecraft:", "").replace("_v2", ""))) {
+      lastHit.set(hurtEntity.id, { player: by, tick: system.currentTick });
+    }
+  } catch { /* already gone */ }
+});
+system.runInterval(() => {
+  for (const [id, hit] of lastHit) if (system.currentTick - hit.tick > 200) lastHit.delete(id);
+}, 200);
+
 // Count defeats for unlock challenges.
 world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
   let mob;
   try { mob = deadEntity.typeId.replace("minecraft:", ""); } catch { return; }
   mob = mob.replace("_v2", "");
   if (!HUNTED.has(mob)) return;
-  const killer = damageSource.damagingEntity;
+  const recent = lastHit.get(deadEntity.id);
+  lastHit.delete(deadEntity.id);
+  const killer = damageSource.damagingEntity
+    ?? (recent && system.currentTick - recent.tick <= 200 ? recent.player : undefined);
   // everyone who was in a boss fight gets the credit, whatever landed the last hit
   let credited = killer?.typeId === "minecraft:player" ? [killer] : [];
   if (mob.startsWith("ah:")) {
