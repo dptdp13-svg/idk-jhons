@@ -1,4 +1,4 @@
-import { world, system, ItemStack, ItemLockMode } from "@minecraft/server";
+import { world, system, ItemStack, ItemLockMode, GameMode } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { HEROES } from "./roster.js";
 
@@ -65,14 +65,75 @@ function suitUp(player, hero) {
     `sneak and use it for §b${hero.secondary.label}§r.`);
 }
 
+// ---- unlocking -------------------------------------------------------------
+
+const HUNTED = new Set(HEROES.flatMap((h) => Object.keys(h.unlock.kills)));
+const pretty = (id) => id === "evocation_illager" ? "evoker" : id.replaceAll("_", " ");
+const read = (player, key) => Number(player.getDynamicProperty(key) ?? 0);
+const isUnlocked = (player, hero) =>
+  player.getGameMode() === GameMode.Creative || player.getDynamicProperty(`ah:has:${hero.id}`) === true;
+
+function countItem(player, typeId) {
+  const box = player.getComponent("minecraft:inventory").container;
+  let total = 0;
+  for (let i = 0; i < box.size; i++) {
+    const stack = box.getItem(i);
+    if (stack?.typeId === typeId) total += stack.amount;
+  }
+  return total;
+}
+
+function takeItem(player, typeId, amount) {
+  const box = player.getComponent("minecraft:inventory").container;
+  for (let i = 0; i < box.size && amount > 0; i++) {
+    const stack = box.getItem(i);
+    if (stack?.typeId !== typeId) continue;
+    const used = Math.min(amount, stack.amount);
+    amount -= used;
+    if (used === stack.amount) box.setItem(i, undefined);
+    else {
+      stack.amount -= used;
+      box.setItem(i, stack);
+    }
+  }
+}
+
+function progress(player, hero) {
+  const rows = [
+    ...Object.entries(hero.unlock.kills).map(([mob, need]) =>
+      ({ text: `Defeat ${pretty(mob)}`, have: read(player, `ah:kills:${mob}`), need })),
+    ...Object.entries(hero.unlock.items).map(([item, need]) =>
+      ({ text: `Bring ${pretty(item)}`, have: countItem(player, `minecraft:${item}`), need })),
+  ];
+  return {
+    ready: rows.every((r) => r.have >= r.need),
+    text: rows.map((r) => `${r.have >= r.need ? "§a" : "§c"}${r.text}: ${Math.min(r.have, r.need)}/${r.need}§r`).join("\n"),
+  };
+}
+
+async function openChallenge(player, hero) {
+  const state = progress(player, hero);
+  const card = await new ActionFormData().title(`${hero.name} (locked)`)
+    .body(`${hero.tagline}\n\n§6${hero.unlock.tier} challenge§r\n${state.text}\n\nItems are used up when you claim.`)
+    .button(state.ready ? "§2Claim hero" : "Not ready yet").button("Back").show(player);
+  if (card.selection === 1) return openDossier(player);
+  if (card.selection !== 0 || !progress(player, hero).ready) return;
+  for (const [item, need] of Object.entries(hero.unlock.items)) takeItem(player, `minecraft:${item}`, need);
+  player.setDynamicProperty(`ah:has:${hero.id}`, true);
+  player.playSound("random.totem");
+  player.sendMessage(`§6You unlocked ${hero.name}!§r Open the Hero Dossier to suit up.`);
+}
+
 async function openDossier(player) {
   const form = new ActionFormData().title("Hero Dossier").body("Choose who you are today.");
-  for (const hero of HEROES) form.button(`${hero.name}\n§8${hero.primary.label} / ${hero.secondary.label}`);
+  for (const hero of HEROES) form.button(isUnlocked(player, hero)
+    ? `${hero.name}\n§2Unlocked` : `${hero.name}\n§4Locked: ${hero.unlock.tier}`);
   form.button("§4Take off the suit");
   const reply = await form.show(player);
   if (reply.canceled || reply.selection === undefined) return;
   const hero = HEROES[reply.selection];
   if (!hero) return suitDown(player);
+  if (!isUnlocked(player, hero)) return openChallenge(player, hero);
   const card = await new ActionFormData().title(hero.name)
     .body(`${hero.tagline}\n\n§bPower:§r ${hero.primary.label}\n§bSneak power:§r ${hero.secondary.label}`)
     .button("Suit up").button("Back").show(player);
@@ -126,6 +187,31 @@ const softLanding = (player, seconds) =>
 
 // Each ability returns false when it did nothing, so no cooldown is charged.
 const ABILITIES = {
+  vortex(player, a) {
+    for (const e of nearby(player, a.radius)) {
+      hurt(e, a.damage, player);
+      if (e.isValid) shove(e, player.location, -1.4, 0.4); // negative pulls inward
+    }
+    ring(player, a);
+    player.playSound("mob.endermen.portal");
+    return true;
+  },
+  levitate(player, a) {
+    for (const e of nearby(player, a.radius)) {
+      e.addEffect("levitation", a.duration * 20, { amplifier: 2 });
+      hurt(e, a.damage, player);
+    }
+    ring(player, a);
+    return true;
+  },
+  summon(player, a) {
+    for (let i = 0; i < a.count; i++) {
+      const ally = player.dimension.spawnEntity(a.mob, along(player.location, { x: 1, y: 0, z: 0 }, i + 1));
+      if (a.tame) ally.getComponent("minecraft:tameable")?.tame(player);
+      system.runTimeout(() => { if (ally.isValid) ally.remove(); }, a.duration * 20);
+    }
+    return true;
+  },
   bolt(player, a) {
     const hit = firstTarget(player, a.range);
     beam(player, a, hit?.distance ?? a.range);
@@ -271,6 +357,17 @@ function usePower(player) {
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   if (itemStack.typeId === "ah:dossier") openDossier(source);
   else if (itemStack.typeId === "ah:power") usePower(source);
+});
+
+// Count defeats for unlock challenges.
+world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
+  const killer = damageSource.damagingEntity;
+  if (killer?.typeId !== "minecraft:player") return;
+  let mob;
+  try { mob = deadEntity.typeId.replace("minecraft:", ""); } catch { return; }
+  mob = mob.replace("_v2", "");
+  if (!HUNTED.has(mob)) return;
+  killer.setDynamicProperty(`ah:kills:${mob}`, read(killer, `ah:kills:${mob}`) + 1);
 });
 
 world.afterEvents.playerSpawn.subscribe(({ player }) => {

@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Original Heroes (Resources)",
-    "description": "12 original superheroes. Open the Hero Dossier to suit up.",
+    "description": "24 original superheroes. Open the Hero Dossier to suit up.",
     "uuid": "4fa196cf-1a4c-555a-8d5b-e50ac067e7af",
     "version": [
       0,
-      1,
+      2,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "02024c9d-04ef-56f7-8a87-e53debb32356",
       "version": [
         0,
-        1,
+        2,
         0
       ]
     }
