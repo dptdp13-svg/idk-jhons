@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ah:hollowchoir",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ah_hollowchoir"
+      },
+      "geometry": {
+        "default": "geometry.ah.villain"
+      },
+      "animations": {
+        "walk": "animation.ah.walk",
+        "look": "animation.ah.look"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#0f0f14",
+        "overlay_color": "#b7ffbf"
+      }
+    }
+  }
+}

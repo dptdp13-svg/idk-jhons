@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ah:unmaker_signal"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:nether_star"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:nether_star"
+      },
+      {
+        "item": "minecraft:netherite_ingot"
+      },
+      {
+        "item": "minecraft:netherite_ingot"
+      },
+      {
+        "item": "minecraft:crying_obsidian"
+      },
+      {
+        "item": "minecraft:crying_obsidian"
+      },
+      {
+        "item": "minecraft:echo_shard"
+      }
+    ],
+    "result": {
+      "item": "ah:unmaker_signal"
+    }
+  }
+}

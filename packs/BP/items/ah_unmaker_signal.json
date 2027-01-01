@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ah:unmaker_signal",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ah_unmaker_signal",
+      "minecraft:display_name": {
+        "value": "The Unmaker Signal"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

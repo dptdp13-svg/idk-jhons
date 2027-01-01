@@ -727,6 +727,21 @@
     },
     "ah_power": {
       "textures": "textures/items/ah_power"
+    },
+    "ah_ironmaw_signal": {
+      "textures": "textures/items/ah_ironmaw_signal"
+    },
+    "ah_madamestatic_signal": {
+      "textures": "textures/items/ah_madamestatic_signal"
+    },
+    "ah_frostbaron_signal": {
+      "textures": "textures/items/ah_frostbaron_signal"
+    },
+    "ah_hollowchoir_signal": {
+      "textures": "textures/items/ah_hollowchoir_signal"
+    },
+    "ah_unmaker_signal": {
+      "textures": "textures/items/ah_unmaker_signal"
     }
   }
 }

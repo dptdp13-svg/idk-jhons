@@ -1,6 +1,8 @@
 import { world, system, ItemStack, ItemLockMode, GameMode } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { HEROES } from "./roster.js";
+import { VILLAINS } from "./villaindata.js";
+import { summonVillain } from "./villains.js";
 
 const SLOTS = { Head: "helmet", Chest: "chest", Legs: "legs", Feet: "boots" };
 const BY_ID = new Map(HEROES.map((h) => [h.id, h]));
@@ -68,7 +70,8 @@ function suitUp(player, hero) {
 // ---- unlocking -------------------------------------------------------------
 
 const HUNTED = new Set(HEROES.flatMap((h) => Object.keys(h.unlock.kills)));
-const pretty = (id) => id === "evocation_illager" ? "evoker" : id.replaceAll("_", " ");
+const pretty = (id) => VILLAINS.find((v) => `ah:${v.id}` === id)?.name
+  ?? (id === "evocation_illager" ? "evoker" : id.replaceAll("_", " "));
 const read = (player, key) => Number(player.getDynamicProperty(key) ?? 0);
 const isUnlocked = (player, hero) =>
   player.getGameMode() === GameMode.Creative || player.getDynamicProperty(`ah:has:${hero.id}`) === true;
@@ -384,6 +387,7 @@ function usePower(player) {
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   if (itemStack.typeId === "ah:dossier") openDossier(source);
   else if (itemStack.typeId === "ah:power") usePower(source);
+  else summonVillain(source, itemStack.typeId);
 });
 
 // Count defeats for unlock challenges.
@@ -394,7 +398,10 @@ world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
   try { mob = deadEntity.typeId.replace("minecraft:", ""); } catch { return; }
   mob = mob.replace("_v2", "");
   if (!HUNTED.has(mob)) return;
-  killer.setDynamicProperty(`ah:kills:${mob}`, read(killer, `ah:kills:${mob}`) + 1);
+  // everyone who was in a boss fight gets the credit, not just the last hit
+  const credited = mob.startsWith("ah:")
+    ? killer.dimension.getPlayers({ location: killer.location, maxDistance: 48 }) : [killer];
+  for (const p of credited) p.setDynamicProperty(`ah:kills:${mob}`, read(p, `ah:kills:${mob}`) + 1);
 });
 
 world.afterEvents.playerSpawn.subscribe(({ player }) => {

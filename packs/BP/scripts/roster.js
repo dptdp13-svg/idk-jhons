@@ -2300,7 +2300,8 @@ export const HEROES = [
     "unlock": {
       "tier": "Legend",
       "kills": {
-        "warden": 1
+        "warden": 1,
+        "ah:ironmaw": 1
       },
       "items": {
         "clock": 4,
@@ -2345,7 +2346,8 @@ export const HEROES = [
     "unlock": {
       "tier": "Legend",
       "kills": {
-        "ender_dragon": 1
+        "ender_dragon": 1,
+        "ah:unmaker": 1
       },
       "items": {
         "nether_star": 2,
@@ -2395,7 +2397,8 @@ export const HEROES = [
     "unlock": {
       "tier": "Legend",
       "kills": {
-        "wither": 1
+        "wither": 1,
+        "ah:madamestatic": 1
       },
       "items": {
         "netherite_ingot": 2
@@ -2438,7 +2441,8 @@ export const HEROES = [
       "tier": "Legend",
       "kills": {
         "wither": 2,
-        "breeze": 30
+        "breeze": 30,
+        "ah:frostbaron": 1
       },
       "items": {
         "nether_star": 1,
@@ -2491,7 +2495,8 @@ export const HEROES = [
       "kills": {
         "ender_dragon": 2,
         "wither": 3,
-        "warden": 2
+        "warden": 2,
+        "ah:unmaker": 1
       },
       "items": {
         "nether_star": 3,
@@ -2544,7 +2549,8 @@ export const HEROES = [
     "unlock": {
       "tier": "Legend",
       "kills": {
-        "warden": 2
+        "warden": 2,
+        "ah:hollowchoir": 1
       },
       "items": {
         "echo_shard": 12
@@ -2594,7 +2600,8 @@ export const HEROES = [
     "unlock": {
       "tier": "Legend",
       "kills": {
-        "wither": 3
+        "wither": 3,
+        "ah:ironmaw": 1
       },
       "items": {
         "netherite_ingot": 3
@@ -2643,7 +2650,8 @@ export const HEROES = [
     "unlock": {
       "tier": "Legend",
       "kills": {
-        "ender_dragon": 2
+        "ender_dragon": 2,
+        "ah:madamestatic": 1
       },
       "items": {
         "nether_star": 2
@@ -2689,7 +2697,8 @@ export const HEROES = [
     "unlock": {
       "tier": "Legend",
       "kills": {
-        "warden": 2
+        "warden": 2,
+        "ah:frostbaron": 1
       },
       "items": {
         "echo_shard": 12
@@ -2739,7 +2748,8 @@ export const HEROES = [
     "unlock": {
       "tier": "Legend",
       "kills": {
-        "wither": 3
+        "wither": 3,
+        "ah:hollowchoir": 1
       },
       "items": {
         "netherite_ingot": 3
@@ -2789,7 +2799,8 @@ export const HEROES = [
     "unlock": {
       "tier": "Legend",
       "kills": {
-        "ender_dragon": 2
+        "ender_dragon": 2,
+        "ah:unmaker": 1
       },
       "items": {
         "nether_star": 2

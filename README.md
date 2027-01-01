@@ -1,6 +1,6 @@
 # Original Heroes: a superhero addon for Minecraft Bedrock
 
-60 original superheroes with full suits and two powers each. Version 0.3, not yet tested in the game.
+60 original superheroes with full suits and two powers each. Version 0.4, not yet tested in the game.
 
 ## Install
 Open `dist/OriginalHeroes.mcaddon` on the device that runs Minecraft, then turn on both
@@ -17,6 +17,19 @@ packs in your world's settings. Needs Minecraft 1.21.90 or newer.
 Threadrunner can also climb walls: face the wall and hold jump.
 
 Powers hit mobs, not players or villagers.
+
+## Villain bosses
+Craft a signal at a crafting table (any arrangement), hold it and use it. Do not play on
+Peaceful. Below half health a boss gets faster. Every Legend hero needs a boss defeat, and
+everyone within 48 blocks gets the credit.
+
+| Villain | Health | Signal recipe |
+|---|---|---|
+| Ironmaw | 300 | 3 iron block, 1 redstone block, 1 anvil |
+| Madame Static | 280 | 2 copper block, 1 lightning rod, 1 redstone block, 1 diamond |
+| The Frost Baron | 400 | 4 blue ice, 1 diamond block |
+| The Hollow Choir | 500 | 3 soul sand, 1 echo shard, 1 netherite scrap |
+| The Unmaker | 900 | 1 nether star, 2 netherite ingot, 2 crying obsidian, 1 echo shard |
 
 ## Roster
 | Hero | Tier | Powers | Defeat | Bring |
@@ -70,17 +83,17 @@ Powers hit mobs, not players or villagers.
 | Psalm | Elite | Mind Lift / Mind Push | 50 vindicator | 16 emerald block |
 | Warforge | Elite | Hammerfall / Forge Sentry | 50 ghast | 6 ghast tear |
 | Zephyr King | Elite | Cyclone / Sky Throne | 8 piglin brute | 16 gold block |
-| Graveclock | Legend | Stopped Second / Rewind | 1 warden | 4 clock, 8 echo shard |
-| Starwell | Legend | Collapse / Orbit | 1 ender dragon | 2 nether star, 8 dragon breath |
-| Ashen Regent | Legend | Cinder Decree / Scorched Court | 1 wither | 2 netherite ingot |
-| Stormmother | Legend | Judgement / Ride the Gale | 2 wither, 30 breeze | 1 nether star, 16 lightning rod |
-| The Last Ward | Legend | Aegis Burst / Unbroken | 2 ender dragon, 3 wither, 2 warden | 3 nether star, 1 netherite block |
-| Eclipsa | Legend | Corona / Totality | 2 warden | 12 echo shard |
-| Prime Warden | Legend | Sonic Ruin / Deep Hide | 3 wither | 3 netherite ingot |
-| Novaheart | Legend | Supernova / Star Flight | 2 ender dragon | 2 nether star |
-| Chronarch | Legend | Time Stop / Undo | 2 warden | 12 echo shard |
-| Worldroot | Legend | Root Quake / Bloom | 3 wither | 3 netherite ingot |
-| Rift Queen | Legend | Rift / Unmake Gravity | 2 ender dragon | 2 nether star |
+| Graveclock | Legend | Stopped Second / Rewind | 1 warden, 1 Ironmaw | 4 clock, 8 echo shard |
+| Starwell | Legend | Collapse / Orbit | 1 ender dragon, 1 The Unmaker | 2 nether star, 8 dragon breath |
+| Ashen Regent | Legend | Cinder Decree / Scorched Court | 1 wither, 1 Madame Static | 2 netherite ingot |
+| Stormmother | Legend | Judgement / Ride the Gale | 2 wither, 30 breeze, 1 The Frost Baron | 1 nether star, 16 lightning rod |
+| The Last Ward | Legend | Aegis Burst / Unbroken | 2 ender dragon, 3 wither, 2 warden, 1 The Unmaker | 3 nether star, 1 netherite block |
+| Eclipsa | Legend | Corona / Totality | 2 warden, 1 The Hollow Choir | 12 echo shard |
+| Prime Warden | Legend | Sonic Ruin / Deep Hide | 3 wither, 1 Ironmaw | 3 netherite ingot |
+| Novaheart | Legend | Supernova / Star Flight | 2 ender dragon, 1 Madame Static | 2 nether star |
+| Chronarch | Legend | Time Stop / Undo | 2 warden, 1 The Frost Baron | 12 echo shard |
+| Worldroot | Legend | Root Quake / Bloom | 3 wither, 1 The Hollow Choir | 3 netherite ingot |
+| Rift Queen | Legend | Rift / Unmake Gravity | 2 ender dragon, 1 The Unmaker | 2 nether star |
 
 ## Add a hero
 Add an entry to `src/roster.json`, then run (needs Python with Pillow):

@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, PACKS, DIST = ROOT / "src", ROOT / "packs", ROOT / "dist"
 BP, RP = PACKS / "BP", PACKS / "RP"
 NS = "ah"
-VERSION = [0, 3, 0]
+VERSION = [0, 4, 0]
 ENGINE = [1, 21, 90]
 PIECES = {  # suffix: (label, slot, protection, geometry, layer variable, texture layer)
     "helmet": ("Mask", "slot.armor.head", 2, "helmet", "helmet_layer_visible", 1),
@@ -134,6 +134,101 @@ def manifest(kind, name, description, modules, dependencies):
                        "version": VERSION, "min_engine_version": ENGINE},
             "modules": modules, "dependencies": dependencies}
 
+CUBES = {  # bone: (pivot, cube origin, size, uv)
+    "head": ([0, 24, 0], [-4, 24, -4], [8, 8, 8], [0, 0]),
+    "body": ([0, 24, 0], [-4, 12, -2], [8, 12, 4], [16, 16]),
+    "rightArm": ([-5, 22, 0], [-8, 12, -2], [4, 12, 4], [40, 16]),
+    "leftArm": ([5, 22, 0], [4, 12, -2], [4, 12, 4], [32, 48]),
+    "rightLeg": ([-2, 12, 0], [-4, 0, -2], [4, 12, 4], [0, 16]),
+    "leftLeg": ([2, 12, 0], [0, 0, -2], [4, 12, 4], [16, 48]),
+    "hornRight": ([0, 24, 0], [-5, 30, -1], [2, 5, 2], [56, 0]),
+    "hornLeft": ([0, 24, 0], [3, 30, -1], [2, 5, 2], [56, 0]),
+}
+
+def villain_texture(v):
+    p, s, a = (rgba(c) for c in v["colors"])
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for name, (_, _, (w, h, depth), (u, t)) in CUBES.items():
+        colour = a if name.startswith("horn") else p if name in ("head", "body") else shade(p, .85)
+        box(d, u + depth, t, w * 2, depth, shade(colour, .7))
+        box(d, u, t + depth, depth * 2 + w * 2, h, colour)
+    box(d, 9, 11, 2, 2, a); box(d, 13, 11, 2, 2, a); box(d, 10, 14, 4, 1, s)  # face
+    box(d, 20, 20, 8, 2, s); box(d, 23, 23, 2, 4, a); box(d, 20, 29, 8, 2, s)  # chest
+    for x, y in ((40, 28), (32, 60), (0, 28), (16, 60)):  # fists and feet
+        box(d, x, y, 16, 4, s)
+    return img
+
+def build_villains(villains, atlas):
+    lang = []
+    write(RP / "models/entity/villain.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [{
+        "description": {"identifier": "geometry.ah.villain", "texture_width": 64, "texture_height": 64,
+                        "visible_bounds_width": 4, "visible_bounds_height": 5, "visible_bounds_offset": [0, 2, 0]},
+        "bones": [{"name": n, "pivot": pivot, "cubes": [{"origin": o, "size": size, "uv": uv}]}
+                  for n, (pivot, o, size, uv) in CUBES.items() if not n.startswith("horn")]
+                 + [{"name": n, "parent": "head", "pivot": CUBES[n][0],
+                     "cubes": [{"origin": CUBES[n][1], "size": CUBES[n][2], "uv": CUBES[n][3]}]}
+                    for n in ("hornRight", "hornLeft")]}]})
+    swing = "math.cos(query.modified_distance_moved * 38.17) * 40.0 * query.modified_move_speed"
+    write(RP / "animations/villain.animation.json", {"format_version": "1.8.0", "animations": {
+        "animation.ah.walk": {"loop": True, "bones": {
+            "rightArm": {"rotation": [f"-({swing})", 0, 0]}, "leftArm": {"rotation": [swing, 0, 0]},
+            "rightLeg": {"rotation": [swing, 0, 0]}, "leftLeg": {"rotation": [f"-({swing})", 0, 0]}}},
+        "animation.ah.look": {"loop": True, "bones": {"head": {
+            "rotation": ["query.target_x_rotation", "query.target_y_rotation", 0]}}}}})
+    for v in villains:
+        ident, key = f"{NS}:{v['id']}", f"{NS}_{v['id']}"
+        player = {"test": "is_family", "subject": "other", "value": "player"}
+        write(BP / f"entities/{key}.json", {"format_version": "1.21.90", "minecraft:entity": {
+            "description": {"identifier": ident, "is_spawnable": True, "is_summonable": True},
+            "components": {
+                "minecraft:type_family": {"family": ["monster", "mob", "ah_villain"]},
+                "minecraft:health": {"value": v["health"], "max": v["health"]},
+                "minecraft:attack": {"damage": v["damage"]},
+                "minecraft:movement": {"value": v["speed"]},
+                "minecraft:movement.basic": {}, "minecraft:jump.static": {}, "minecraft:physics": {},
+                "minecraft:navigation.walk": {"can_path_over_water": True},
+                "minecraft:collision_box": {"width": 0.7, "height": 1.9},
+                "minecraft:scale": {"value": v["scale"]},
+                "minecraft:knockback_resistance": {"value": 0.9},
+                "minecraft:fire_immune": {}, "minecraft:persistent": {},
+                "minecraft:boss": {"name": v["name"], "hud_range": 48, "should_darken_sky": True},
+                "minecraft:loot": {"table": f"loot_tables/entities/{key}.json"},
+                "minecraft:behavior.float": {"priority": 0},
+                "minecraft:behavior.hurt_by_target": {"priority": 1},
+                "minecraft:behavior.nearest_attackable_target": {"priority": 2, "must_see": False,
+                    "entity_types": [{"filters": player, "max_dist": 48}]},
+                "minecraft:behavior.melee_attack": {"priority": 3, "speed_multiplier": 1.2, "track_target": True},
+                "minecraft:behavior.random_stroll": {"priority": 6},
+                "minecraft:behavior.look_at_player": {"priority": 7}}}})
+        write(BP / f"loot_tables/entities/{key}.json", {"pools": [
+            {"rolls": 1, "entries": [{"type": "item", "name": f"minecraft:{i}", "functions": [
+                {"function": "set_count", "count": n}]}]} for i, n in v["loot"].items()]})
+        save(villain_texture(v), RP / f"textures/entity/{key}.png")
+        write(RP / f"entity/{key}.entity.json", {"format_version": "1.10.0", "minecraft:client_entity": {"description": {
+            "identifier": ident, "materials": {"default": "entity_alphatest"},
+            "textures": {"default": f"textures/entity/{key}"}, "geometry": {"default": "geometry.ah.villain"},
+            "animations": {"walk": "animation.ah.walk", "look": "animation.ah.look"},
+            "scripts": {"animate": ["walk", "look"]},
+            "render_controllers": ["controller.render.default"],
+            "spawn_egg": {"base_color": v["colors"][0], "overlay_color": v["colors"][2]}}}})
+        signal = f"{key}_signal"
+        icon = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(icon)
+        d.polygon([(8, 1), (14, 8), (8, 14), (2, 8)], fill=rgba(v["colors"][0]), outline=rgba(v["colors"][2]))
+        box(d, 7, 6, 2, 4, rgba(v["colors"][2]))
+        save(icon, RP / f"textures/items/{signal}.png")
+        atlas[signal] = {"textures": f"textures/items/{signal}"}
+        write(BP / f"items/{signal}.json", item(f"{NS}:{v['id']}_signal", f"{v['name']} Signal", signal, "items", {}))
+        write(BP / f"recipes/{signal}.json", {"format_version": "1.21.90", "minecraft:recipe_shapeless": {
+            "description": {"identifier": f"{NS}:{v['id']}_signal"}, "tags": ["crafting_table"],
+            "unlock": [{"item": f"minecraft:{v['recipe'][0]}"}],
+            "ingredients": [{"item": f"minecraft:{i}"} for i in v["recipe"]],
+            "result": {"item": f"{NS}:{v['id']}_signal"}}})
+        lang += [f"entity.{ident}.name={v['name']}", f"item.spawn_egg.entity.{ident}.name=Summon {v['name']}"]
+    write(RP / "texts/languages.json", ["en_US"])
+    write(RP / "texts/en_US.lang", "\n".join(lang) + "\n")
+
 def main():
     roster = json.loads((SRC / "roster.json").read_text())
     shutil.rmtree(PACKS, ignore_errors=True)
@@ -177,12 +272,17 @@ def main():
         "unlock": [{"item": "minecraft:paper"}],
         "ingredients": [{"item": "minecraft:paper"}, {"item": "minecraft:redstone"}],
         "result": {"item": f"{NS}:dossier"}}})
+    villains = json.loads((SRC / "villains.json").read_text())
+    build_villains(villains, atlas)
     write(RP / "textures/item_texture.json",
           {"resource_pack_name": "original_heroes", "texture_name": "atlas.items", "texture_data": atlas})
 
     shutil.copytree(SRC / "scripts", BP / "scripts")
     write(BP / "scripts/roster.js", "// Generated from src/roster.json\nexport const HEROES = "
           + json.dumps(roster, indent=2) + ";\n")
+
+    write(BP / "scripts/villaindata.js", "// Generated from src/villains.json\nexport const VILLAINS = "
+          + json.dumps(villains, indent=2) + ";\n")
 
     icon = tool_icon("dossier").resize((128, 128), Image.NEAREST)
     save(icon, BP / "pack_icon.png")
