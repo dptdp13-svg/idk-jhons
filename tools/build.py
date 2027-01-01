@@ -4,11 +4,13 @@ import json, shutil, uuid, zipfile
 from pathlib import Path
 from PIL import Image, ImageDraw
 
+from suits import paint
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC, PACKS, DIST = ROOT / "src", ROOT / "packs", ROOT / "dist"
 BP, RP = PACKS / "BP", PACKS / "RP"
 NS = "ah"
-VERSION = [0, 6, 0]
+VERSION = [0, 7, 0]
 ENGINE = [1, 21, 90]
 PIECES = {  # suffix: (label, slot, protection, geometry, layer variable, texture layer)
     "helmet": ("Mask", "slot.armor.head", 2, "helmet", "helmet_layer_visible", 1),
@@ -48,41 +50,6 @@ EMBLEMS = {  # 6x5 pixel art for the chest
 
 def box(d, x, y, w, h, c):
     d.rectangle([x, y, x + w - 1, y + h - 1], fill=c)
-
-def armor_textures(hero):
-    p, s, a = (rgba(c) for c in hero["colors"])
-    one = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
-    two = one.copy()
-    d = ImageDraw.Draw(one)
-    # head
-    box(d, 8, 0, 8, 8, p); box(d, 16, 0, 8, 8, shade(p, .6)); box(d, 0, 8, 32, 8, p)
-    box(d, 11, 0, 2, 8, s)
-    if hero["mask"] == "open":  # band across the brow, face showing
-        box(d, 9, 10, 6, 6, (0, 0, 0, 0)); box(d, 8, 9, 8, 1, a)
-    elif hero["mask"] == "domino":  # eye mask, mouth showing
-        box(d, 9, 13, 6, 3, (0, 0, 0, 0)); box(d, 8, 11, 8, 2, s)
-        box(d, 9, 11, 2, 1, a); box(d, 13, 11, 2, 1, a)
-    else:  # full cowl with lit eyes
-        box(d, 8, 11, 8, 2, shade(p, .6)); box(d, 9, 11, 2, 1, a); box(d, 13, 11, 2, 1, a)
-    # body
-    box(d, 20, 16, 8, 4, p); box(d, 16, 20, 24, 12, p)
-    box(d, 16, 20, 4, 12, shade(p, .75)); box(d, 28, 20, 4, 12, shade(p, .75))
-    box(d, 20, 20, 8, 1, s); box(d, 20, 29, 8, 1, s); box(d, 32, 29, 8, 1, s)
-    box(d, 23, 29, 2, 1, a)
-    for y, row in enumerate(EMBLEMS[hero["emblem"]]):
-        for x, px in enumerate(row):
-            if px == "#":
-                one.putpixel((21 + x, 22 + y), a)
-    # arms: sleeves and gloves
-    box(d, 44, 16, 4, 4, s); box(d, 40, 20, 16, 12, p)
-    box(d, 40, 20, 16, 2, s); box(d, 40, 28, 16, 4, shade(s, .85)); box(d, 40, 28, 16, 1, a)
-    # boots (lower leg on layer 1)
-    box(d, 8, 16, 4, 4, shade(s, .6)); box(d, 0, 26, 16, 6, s); box(d, 0, 26, 16, 1, a)
-    # leggings (layer 2)
-    e = ImageDraw.Draw(two)
-    box(e, 4, 16, 4, 4, shade(p, .6)); box(e, 0, 20, 16, 12, shade(p, .8))
-    box(e, 4, 20, 1, 12, s); box(e, 16, 28, 24, 4, shade(p, .8)); box(e, 16, 28, 24, 1, a)
-    return one, two
 
 ICONS = {
     "helmet": [(4, 3, 8, 3), (3, 6, 10, 3), (3, 9, 3, 4), (10, 9, 3, 4)],
@@ -246,7 +213,7 @@ def main():
         {"type": "resources", "uuid": uid("rp-data"), "version": VERSION}], []))
 
     for hero in roster:
-        one, two = armor_textures(hero)
+        one, two = paint(hero, EMBLEMS)
         textures = {1: f"textures/models/armor/{NS}_{hero['id']}_1",
                     2: f"textures/models/armor/{NS}_{hero['id']}_2"}
         save(one, RP / (textures[1] + ".png"))
