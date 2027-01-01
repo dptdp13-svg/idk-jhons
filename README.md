@@ -1,6 +1,6 @@
 # Original Heroes: a superhero addon for Minecraft Bedrock
 
-60 original superheroes with full suits and two powers each. Version 0.6, not yet tested in the game.
+60 original superheroes with full suits and two powers each. Version 0.7, not yet tested in the game.
 
 ## Install
 Open `dist/OriginalHeroes.mcaddon` on the device that runs Minecraft, then turn on both

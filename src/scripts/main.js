@@ -11,6 +11,7 @@ const IGNORE = ["minecraft:item", "minecraft:xp_orb", "minecraft:armor_stand",
   "minecraft:villager_v2", "minecraft:wandering_trader", "minecraft:player",
   "minecraft:arrow", "minecraft:painting"];
 
+const ALLY = "ah_ally"; // tag on summoned helpers
 const cooldowns = new Map(); // "playerId:slot:heroId" -> tick when ready
 const flying = new Set(); // player ids
 const history = new Map(); // player id -> recent positions, for rewind
@@ -173,7 +174,8 @@ function along(from, dir, distance) {
 }
 
 function nearby(player, radius) {
-  return player.dimension.getEntities({ location: player.location, maxDistance: radius, excludeTypes: IGNORE });
+  return player.dimension.getEntities({ location: player.location, maxDistance: radius, excludeTypes: IGNORE,
+    excludeTags: [ALLY] });
 }
 
 function hurt(target, amount, player) {
@@ -187,7 +189,7 @@ function shove(target, from, strength, up) {
 }
 
 function firstTarget(player, range) {
-  return player.getEntitiesFromViewDirection({ maxDistance: range, excludeTypes: IGNORE })[0];
+  return player.getEntitiesFromViewDirection({ maxDistance: range, excludeTypes: IGNORE, excludeTags: [ALLY] })[0];
 }
 
 function beam(player, ability, length) {
@@ -239,7 +241,8 @@ const ABILITIES = {
     for (let i = 0; i < a.count; i++) {
       const ally = player.dimension.spawnEntity(a.mob, along(player.location, { x: 1, y: 0, z: 0 }, i + 1));
       if (a.tame) ally.getComponent("minecraft:tameable")?.tame(player);
-      system.runTimeout(() => { if (ally.isValid) ally.remove(); }, a.duration * 20);
+      ally.addTag(ALLY);
+      ally.setDynamicProperty("ah:expires", world.getAbsoluteTime() + a.duration * 20);
     }
     return true;
   },
@@ -447,6 +450,15 @@ system.runInterval(() => {
     softLanding(player, 2);
   }
 }, 2);
+
+// Send summoned helpers home when their time is up.
+system.runInterval(() => {
+  for (const id of ["overworld", "nether", "the_end"]) {
+    for (const ally of world.getDimension(id).getEntities({ tags: [ALLY] })) {
+      if (world.getAbsoluteTime() >= Number(ally.getDynamicProperty("ah:expires") ?? 0)) ally.remove();
+    }
+  }
+}, 20);
 
 // Wall climbing: hold jump while facing a wall.
 system.runInterval(() => {

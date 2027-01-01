@@ -354,7 +354,7 @@ export function layout(kind) {
   c.box(-3, 0, CHEST.z - 1, 3, 0, 3, kind === "outpost" ? "cobblestone" : "chiseled_stone_bricks");
   for (const x of [-3, 3]) for (const z of [-3, 3]) c.set(x, 0, z, "ochre_froglight");
   const clear = [-R, 1, -R, R, HEIGHT, R, "minecraft:air"];
-  const base = [-R, -2, -R, R, -1, R, "minecraft:stone"]; // nothing floats on a slope
+  const base = [-R, -7, -R, R, -1, R, "minecraft:stone"]; // nothing floats on a slope
   const turf = [-R, 0, -R, R, 0, R, "minecraft:grass_block"];
   return [clear, base, turf, ...pack(c.map)];
 }

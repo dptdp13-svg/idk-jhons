@@ -39,8 +39,13 @@ export function plan(cx, cz) {
 
 /** Ground height at a column: a number, null if unsuitable, undefined if not loaded. */
 function ground(dimension, x, z) {
-  let block = dimension.getTopmostBlock({ x, z });
-  while (block && (block.isAir || GROWTH.test(block.typeId))) block = block.below();
+  let block;
+  try {
+    block = dimension.getTopmostBlock({ x, z });
+    while (block && (block.isAir || GROWTH.test(block.typeId))) block = block.below();
+  } catch {
+    return undefined; // chunk not loaded
+  }
   if (!block) return undefined;
   return NATURAL.has(block.typeId) ? block.y : null;
 }
