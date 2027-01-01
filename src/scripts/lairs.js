@@ -96,6 +96,30 @@ function* construct(dimension, at, kind) {
   for (const [item, amount] of loot(kind)) box.addItem(new ItemStack(item, amount));
 }
 
+const COMPASS = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"];
+
+/** The nearest possible or already built lair for each villain and for outposts. */
+export function nearestSites(player) {
+  const { x: px, z: pz } = player.location;
+  const best = new Map();
+  for (let cx = Math.floor(px / CELL) - 6; cx <= Math.floor(px / CELL) + 6; cx++) {
+    for (let cz = Math.floor(pz / CELL) - 6; cz <= Math.floor(pz / CELL) + 6; cz++) {
+      const saved = world.getDynamicProperty(`ah:cell:${cx},${cz}`);
+      if (saved === "none") continue; // unsuitable ground, or already dealt with
+      let site = plan(cx, cz);
+      if (saved !== undefined) {
+        const [x, , z, kind] = String(saved).split(",");
+        site = { x: Number(x), z: Number(z), kind };
+      }
+      const distance = Math.round(Math.hypot(site.x - px, site.z - pz));
+      const turn = Math.round(Math.atan2(site.z - pz, site.x - px) / (Math.PI / 4));
+      const found = { ...site, distance, direction: COMPASS[(turn + 8) % 8], built: saved !== undefined };
+      if (!best.has(site.kind) || distance < best.get(site.kind).distance) best.set(site.kind, found);
+    }
+  }
+  return [...best.values()].sort((a, b) => a.distance - b.distance);
+}
+
 function nearSpawn(player, site) {
   const spawns = [world.getDefaultSpawnLocation(), player.getSpawnPoint()];
   return spawns.some((s) => s && Math.hypot(s.x - site.x, s.z - site.z) < 160);

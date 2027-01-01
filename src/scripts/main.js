@@ -3,7 +3,7 @@ import { ActionFormData } from "@minecraft/server-ui";
 import { HEROES } from "./roster.js";
 import { VILLAINS } from "./villaindata.js";
 import { summonVillain } from "./villains.js";
-import "./lairs.js";
+import { nearestSites } from "./lairs.js";
 
 const SLOTS = { Head: "helmet", Chest: "chest", Legs: "legs", Feet: "boots" };
 const BY_ID = new Map(HEROES.map((h) => [h.id, h]));
@@ -138,10 +138,36 @@ async function openDossier(player) {
     menu.button(`${tier}\n§8${list.filter((h) => isUnlocked(player, h)).length}/${list.length} unlocked`);
   }
   menu.button("§4Take off the suit");
+  menu.button("Villain tracker");
+  menu.button("How to play");
   const picked = await menu.show(player);
   if (picked.canceled || picked.selection === undefined) return;
   if (picked.selection === TIERS.length) return suitDown(player);
+  if (picked.selection === TIERS.length + 1) return showTracker(player);
+  if (picked.selection === TIERS.length + 2) return showHelp(player);
   return openTier(player, TIERS[picked.selection]);
+}
+
+const HELP = [
+  "§6Getting a hero§r", "Pick a tier, then a hero, to see its challenge. Defeat the mobs, carry the items and claim.", "",
+  "§6Using powers§r", "Suit up, then use the Power Core. Sneak and use it for the second power.", "",
+  "§6Villains§r", "Walk into a lair, or craft a signal. Legend heroes each need a villain beaten.", "",
+  "§6Outposts§r", "They hold a Dossier and supplies.",
+].join("\n");
+
+async function showHelp(player) {
+  const reply = await new ActionFormData().title("How to play").body(HELP).button("Back").show(player);
+  if (reply.selection === 0) return openDossier(player);
+}
+
+async function showTracker(player) {
+  const name = (kind) => kind === "outpost" ? "Hero outpost" : VILLAINS.find((v) => v.id === kind).name;
+  const lines = player.dimension.id !== "minecraft:overworld" ? ["Lairs are only in the overworld."]
+    : nearestSites(player).map((s) =>
+      `§6${name(s.kind)}§r${s.built ? " §a(built)§r" : ""}\n  ${s.distance} blocks ${s.direction}  (x ${s.x}, z ${s.z})`);
+  const note = "\n\nSites not marked built may not appear if the ground there is unsuitable.";
+  const reply = await new ActionFormData().title("Villain tracker").body(lines.join("\n") + note).button("Back").show(player);
+  if (reply.selection === 0) return openDossier(player);
 }
 
 async function openTier(player, tier) {

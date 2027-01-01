@@ -1,6 +1,6 @@
 # Original Heroes: a superhero addon for Minecraft Bedrock
 
-60 original superheroes with full suits and two powers each. Version 0.8, not yet tested in the game.
+60 original superheroes with full suits and two powers each. Version 0.9, not yet tested in the game.
 
 ## Install
 Open `dist/OriginalHeroes.mcaddon` on the device that runs Minecraft, then turn on both
@@ -37,6 +37,7 @@ boss defeat, and everyone within 48 blocks gets the credit.
 | The Unmaker | 900 | Claw throne | 1 nether star, 2 netherite ingot, 2 crying obsidian, 1 echo shard |
 
 ## Structures
+The Hero Dossier has a **Villain tracker** with the direction and distance to the nearest sites.
 Villain lairs and hero outposts appear as you explore the overworld, at most one per 320 x 320
 blocks. Walk into the middle of a lair and its villain appears. Each has a loot chest; outposts
 hold a Hero Dossier and supplies. They only build on natural, fairly flat ground away from spawn,
