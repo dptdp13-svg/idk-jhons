@@ -1,6 +1,6 @@
 # Original Heroes: a superhero addon for Minecraft Bedrock
 
-24 original superheroes with full suits and two powers each. Version 0.2, not yet tested in the game.
+60 original superheroes with full suits and two powers each. Version 0.3, not yet tested in the game.
 
 ## Install
 Open `dist/OriginalHeroes.mcaddon` on the device that runs Minecraft, then turn on both
@@ -8,11 +8,13 @@ packs in your world's settings. Needs Minecraft 1.21.90 or newer.
 
 ## Play
 1. You get a **Hero Dossier** when you first join (or craft one: paper + redstone).
-2. Every hero starts locked. Pick one to see its challenge: defeat certain mobs and bring
+2. Every hero starts locked. Choose a tier, then a hero, to see the challenge: defeat certain mobs and bring
    certain items, then **Claim hero**. Players in creative mode have everything unlocked.
    Then **Suit up**, which also gives you a **Power Core**.
 3. Use the Power Core for the first power; sneak and use it for the second.
 4. Use the Dossier and pick **Take off the suit** to change back.
+
+Threadrunner can also climb walls: face the wall and hold jump.
 
 Powers hit mobs, not players or villagers.
 
@@ -24,6 +26,14 @@ Powers hit mobs, not players or villagers.
 | Tinkerjack | Rookie | Shock Mallet / Field Kit | 20 zombie | 24 iron ingot |
 | Brassbound | Rookie | Piston Punch / Iron Friend | 15 pillager | 8 iron block |
 | Cragwolf | Rookie | Pounce / Call the Pack | 30 skeleton, 15 spider | 48 bone |
+| Ricochet Ruiz | Rookie | Disc Throw / Bank Shot | 20 zombie | 24 iron ingot |
+| Ironquill | Rookie | Quill Burst / Bristle | 20 skeleton | 48 copper ingot |
+| Bramble Queen | Rookie | Thorn Bind / Seed Shot | 20 spider | 8 emerald |
+| Cobalt Rush | Rookie | Blue Streak / Hurdle | 20 pillager | 8 gold ingot |
+| Mudlark | Rookie | Silt Surge / Murk | 20 husk | 24 lapis lazuli |
+| Sgt. Sparrow | Rookie | Flare Shot / Scout Hop | 20 zombie | 24 iron ingot |
+| Patchwork | Rookie | Thread Pull / Stitch Up | 20 skeleton | 48 copper ingot |
+| Gearfist | Rookie | Gear Slam / Piston Rush | 20 spider | 8 emerald |
 | Cinderwing | Veteran | Ember Lance / Flame Flight | 40 blaze | 24 blaze rod, 32 magma block |
 | Tidewarden | Veteran | Riptide / Sea Mend | 40 drowned, 10 guardian | 4 nautilus shell |
 | Volt Courier | Veteran | Arc Dash / Called Strike | 40 creeper | 32 gold ingot, 8 redstone block |
@@ -31,6 +41,17 @@ Powers hit mobs, not players or villagers.
 | Skylark Vale | Veteran | High Note / Soar | 20 phantom | 16 phantom membrane |
 | Duskmoth | Veteran | Dust Kiss / Dim | 10 witch, 10 phantom | 32 glowstone |
 | Saltspear | Veteran | Harpoon Throw / Haul Line | 60 drowned | 1 trident |
+| Threadrunner | Veteran | Cord Swing / Tangle Line | 35 creeper | 12 redstone block |
+| Lanternfox | Veteran | Fox Pounce / Fox Trick | 35 drowned | 24 prismarine crystals |
+| Mistral | Veteran | Gale Push / Wind Ride | 35 stray | 32 amethyst shard |
+| Howler Hale | Veteran | Sonic Shout / Feedback | 35 witch | 32 glowstone |
+| Obsidia | Veteran | Glass Shard / Eruption | 35 blaze | 16 blaze rod |
+| Pearl Guard | Veteran | Shell Wall / Breaker | 35 phantom | 12 phantom membrane |
+| Hexley | Veteran | Unbind / Hex Mark | 35 creeper | 12 redstone block |
+| Swarmkeeper | Veteran | Wild Call / Pack Bond | 35 drowned | 24 prismarine crystals |
+| Quickdraw Vega | Veteran | Trick Shot / Sidestep | 35 stray | 32 amethyst shard |
+| Mirrorjack | Veteran | Mirror Step / Refraction | 35 witch | 32 glowstone |
+| Magnetta | Veteran | Draw In / Repel | 35 blaze | 16 blaze rod |
 | Boulderheart | Elite | Faultline / Rockslide Leap | 3 ravager, 30 vindicator | 4 diamond block |
 | Nightjar | Elite | Shadow Step / Nightfall | 60 enderman | 32 ender pearl, 32 obsidian |
 | Sunsmith | Elite | Solar Rivet / Dawn Rig | 60 blaze, 5 piglin brute | 16 gold block |
@@ -38,11 +59,28 @@ Powers hit mobs, not players or villagers.
 | Glacierjaw | Elite | Deep Freeze / Ice Plate | 3 elder guardian | 2 heart of the sea, 64 blue ice |
 | Wick | Elite | Flicker / Relight | 5 evoker | 2 totem of undying |
 | Meridian | Elite | Fold / Crossroads | 20 shulker, 40 enderman | 8 shulker shell |
+| Anvil Adisa | Elite | Haymaker / Stand Firm | 50 enderman | 3 diamond block |
+| Razorpelt | Elite | Claw Rush / Predator Leap | 50 wither skeleton | 48 obsidian |
+| Colossa | Elite | Giant Stomp / Long Stride | 50 vindicator | 16 emerald block |
+| Voidchild | Elite | Void Step / Singularity | 50 ghast | 6 ghast tear |
+| Tempest Twin | Elite | Fork Strike / Updraft Flight | 8 piglin brute | 16 gold block |
+| Pyrrha Prime | Elite | Thruster Blast / Burner Flight | 50 shulker | 6 shulker shell |
+| Rimewright | Elite | Flash Freeze / Icicle | 50 enderman | 3 diamond block |
+| Gravewalker | Elite | Last Breath / Fade | 50 wither skeleton | 48 obsidian |
+| Psalm | Elite | Mind Lift / Mind Push | 50 vindicator | 16 emerald block |
+| Warforge | Elite | Hammerfall / Forge Sentry | 50 ghast | 6 ghast tear |
+| Zephyr King | Elite | Cyclone / Sky Throne | 8 piglin brute | 16 gold block |
 | Graveclock | Legend | Stopped Second / Rewind | 1 warden | 4 clock, 8 echo shard |
 | Starwell | Legend | Collapse / Orbit | 1 ender dragon | 2 nether star, 8 dragon breath |
 | Ashen Regent | Legend | Cinder Decree / Scorched Court | 1 wither | 2 netherite ingot |
 | Stormmother | Legend | Judgement / Ride the Gale | 2 wither, 30 breeze | 1 nether star, 16 lightning rod |
 | The Last Ward | Legend | Aegis Burst / Unbroken | 2 ender dragon, 3 wither, 2 warden | 3 nether star, 1 netherite block |
+| Eclipsa | Legend | Corona / Totality | 2 warden | 12 echo shard |
+| Prime Warden | Legend | Sonic Ruin / Deep Hide | 3 wither | 3 netherite ingot |
+| Novaheart | Legend | Supernova / Star Flight | 2 ender dragon | 2 nether star |
+| Chronarch | Legend | Time Stop / Undo | 2 warden | 12 echo shard |
+| Worldroot | Legend | Root Quake / Bloom | 3 wither | 3 netherite ingot |
+| Rift Queen | Legend | Rift / Unmake Gravity | 2 ender dragon | 2 nether star |
 
 ## Add a hero
 Add an entry to `src/roster.json`, then run (needs Python with Pillow):

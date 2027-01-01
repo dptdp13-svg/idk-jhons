@@ -124,15 +124,32 @@ async function openChallenge(player, hero) {
   player.sendMessage(`§6You unlocked ${hero.name}!§r Open the Hero Dossier to suit up.`);
 }
 
+const TIERS = ["Rookie", "Veteran", "Elite", "Legend"];
+
 async function openDossier(player) {
-  const form = new ActionFormData().title("Hero Dossier").body("Choose who you are today.");
-  for (const hero of HEROES) form.button(isUnlocked(player, hero)
-    ? `${hero.name}\n§2Unlocked` : `${hero.name}\n§4Locked: ${hero.unlock.tier}`);
-  form.button("§4Take off the suit");
+  const menu = new ActionFormData().title("Hero Dossier").body("Choose a tier.");
+  for (const tier of TIERS) {
+    const list = HEROES.filter((h) => h.unlock.tier === tier);
+    menu.button(`${tier}\n§8${list.filter((h) => isUnlocked(player, h)).length}/${list.length} unlocked`);
+  }
+  menu.button("§4Take off the suit");
+  const picked = await menu.show(player);
+  if (picked.canceled || picked.selection === undefined) return;
+  if (picked.selection === TIERS.length) return suitDown(player);
+  return openTier(player, TIERS[picked.selection]);
+}
+
+async function openTier(player, tier) {
+  const list = HEROES.filter((h) => h.unlock.tier === tier);
+  const form = new ActionFormData().title(`${tier} heroes`).body("Choose who you are today.");
+  for (const hero of list) {
+    form.button(isUnlocked(player, hero) ? `${hero.name}\n§2Unlocked` : `${hero.name}\n§4Locked`);
+  }
+  form.button("Back");
   const reply = await form.show(player);
   if (reply.canceled || reply.selection === undefined) return;
-  const hero = HEROES[reply.selection];
-  if (!hero) return suitDown(player);
+  const hero = list[reply.selection];
+  if (!hero) return openDossier(player);
   if (!isUnlocked(player, hero)) return openChallenge(player, hero);
   const card = await new ActionFormData().title(hero.name)
     .body(`${hero.tagline}\n\n§bPower:§r ${hero.primary.label}\n§bSneak power:§r ${hero.secondary.label}`)
@@ -187,6 +204,16 @@ const softLanding = (player, seconds) =>
 
 // Each ability returns false when it did nothing, so no cooldown is charged.
 const ABILITIES = {
+  swing(player) {
+    const dir = player.getViewDirection();
+    player.applyKnockback({ x: dir.x * 2.2, z: dir.z * 2.2 }, Math.max(0.5, dir.y + 0.6));
+    for (let i = 1; i <= 10; i++) {
+      particle(player.dimension, "minecraft:endrod", along(player.getHeadLocation(), { x: dir.x, y: dir.y + 0.5, z: dir.z }, i));
+    }
+    softLanding(player, 4);
+    player.playSound("random.bow");
+    return true;
+  },
   vortex(player, a) {
     for (const e of nearby(player, a.radius)) {
       hurt(e, a.damage, player);
@@ -412,3 +439,14 @@ system.runInterval(() => {
     softLanding(player, 2);
   }
 }, 2);
+
+// Wall climbing: hold jump while facing a wall.
+system.runInterval(() => {
+  for (const player of world.getAllPlayers()) {
+    if (!player.isJumping || !heroOf(player)?.climb) continue;
+    const wall = player.getBlockFromViewDirection({ maxDistance: 1.5 });
+    if (!wall) continue;
+    player.applyKnockback({ x: 0, z: 0 }, 0.35);
+    softLanding(player, 2);
+  }
+}, 3);

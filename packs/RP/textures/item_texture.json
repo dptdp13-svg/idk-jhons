@@ -62,6 +62,102 @@
     "ah_cragwolf_boots": {
       "textures": "textures/items/ah_cragwolf_boots"
     },
+    "ah_ricochet_helmet": {
+      "textures": "textures/items/ah_ricochet_helmet"
+    },
+    "ah_ricochet_chest": {
+      "textures": "textures/items/ah_ricochet_chest"
+    },
+    "ah_ricochet_legs": {
+      "textures": "textures/items/ah_ricochet_legs"
+    },
+    "ah_ricochet_boots": {
+      "textures": "textures/items/ah_ricochet_boots"
+    },
+    "ah_ironquill_helmet": {
+      "textures": "textures/items/ah_ironquill_helmet"
+    },
+    "ah_ironquill_chest": {
+      "textures": "textures/items/ah_ironquill_chest"
+    },
+    "ah_ironquill_legs": {
+      "textures": "textures/items/ah_ironquill_legs"
+    },
+    "ah_ironquill_boots": {
+      "textures": "textures/items/ah_ironquill_boots"
+    },
+    "ah_bramble_helmet": {
+      "textures": "textures/items/ah_bramble_helmet"
+    },
+    "ah_bramble_chest": {
+      "textures": "textures/items/ah_bramble_chest"
+    },
+    "ah_bramble_legs": {
+      "textures": "textures/items/ah_bramble_legs"
+    },
+    "ah_bramble_boots": {
+      "textures": "textures/items/ah_bramble_boots"
+    },
+    "ah_cobaltrush_helmet": {
+      "textures": "textures/items/ah_cobaltrush_helmet"
+    },
+    "ah_cobaltrush_chest": {
+      "textures": "textures/items/ah_cobaltrush_chest"
+    },
+    "ah_cobaltrush_legs": {
+      "textures": "textures/items/ah_cobaltrush_legs"
+    },
+    "ah_cobaltrush_boots": {
+      "textures": "textures/items/ah_cobaltrush_boots"
+    },
+    "ah_mudlark_helmet": {
+      "textures": "textures/items/ah_mudlark_helmet"
+    },
+    "ah_mudlark_chest": {
+      "textures": "textures/items/ah_mudlark_chest"
+    },
+    "ah_mudlark_legs": {
+      "textures": "textures/items/ah_mudlark_legs"
+    },
+    "ah_mudlark_boots": {
+      "textures": "textures/items/ah_mudlark_boots"
+    },
+    "ah_sparrow_helmet": {
+      "textures": "textures/items/ah_sparrow_helmet"
+    },
+    "ah_sparrow_chest": {
+      "textures": "textures/items/ah_sparrow_chest"
+    },
+    "ah_sparrow_legs": {
+      "textures": "textures/items/ah_sparrow_legs"
+    },
+    "ah_sparrow_boots": {
+      "textures": "textures/items/ah_sparrow_boots"
+    },
+    "ah_patchwork_helmet": {
+      "textures": "textures/items/ah_patchwork_helmet"
+    },
+    "ah_patchwork_chest": {
+      "textures": "textures/items/ah_patchwork_chest"
+    },
+    "ah_patchwork_legs": {
+      "textures": "textures/items/ah_patchwork_legs"
+    },
+    "ah_patchwork_boots": {
+      "textures": "textures/items/ah_patchwork_boots"
+    },
+    "ah_gearfist_helmet": {
+      "textures": "textures/items/ah_gearfist_helmet"
+    },
+    "ah_gearfist_chest": {
+      "textures": "textures/items/ah_gearfist_chest"
+    },
+    "ah_gearfist_legs": {
+      "textures": "textures/items/ah_gearfist_legs"
+    },
+    "ah_gearfist_boots": {
+      "textures": "textures/items/ah_gearfist_boots"
+    },
     "ah_cinderwing_helmet": {
       "textures": "textures/items/ah_cinderwing_helmet"
     },
@@ -145,6 +241,138 @@
     },
     "ah_saltspear_boots": {
       "textures": "textures/items/ah_saltspear_boots"
+    },
+    "ah_threadrunner_helmet": {
+      "textures": "textures/items/ah_threadrunner_helmet"
+    },
+    "ah_threadrunner_chest": {
+      "textures": "textures/items/ah_threadrunner_chest"
+    },
+    "ah_threadrunner_legs": {
+      "textures": "textures/items/ah_threadrunner_legs"
+    },
+    "ah_threadrunner_boots": {
+      "textures": "textures/items/ah_threadrunner_boots"
+    },
+    "ah_lanternfox_helmet": {
+      "textures": "textures/items/ah_lanternfox_helmet"
+    },
+    "ah_lanternfox_chest": {
+      "textures": "textures/items/ah_lanternfox_chest"
+    },
+    "ah_lanternfox_legs": {
+      "textures": "textures/items/ah_lanternfox_legs"
+    },
+    "ah_lanternfox_boots": {
+      "textures": "textures/items/ah_lanternfox_boots"
+    },
+    "ah_mistral_helmet": {
+      "textures": "textures/items/ah_mistral_helmet"
+    },
+    "ah_mistral_chest": {
+      "textures": "textures/items/ah_mistral_chest"
+    },
+    "ah_mistral_legs": {
+      "textures": "textures/items/ah_mistral_legs"
+    },
+    "ah_mistral_boots": {
+      "textures": "textures/items/ah_mistral_boots"
+    },
+    "ah_howler_helmet": {
+      "textures": "textures/items/ah_howler_helmet"
+    },
+    "ah_howler_chest": {
+      "textures": "textures/items/ah_howler_chest"
+    },
+    "ah_howler_legs": {
+      "textures": "textures/items/ah_howler_legs"
+    },
+    "ah_howler_boots": {
+      "textures": "textures/items/ah_howler_boots"
+    },
+    "ah_obsidia_helmet": {
+      "textures": "textures/items/ah_obsidia_helmet"
+    },
+    "ah_obsidia_chest": {
+      "textures": "textures/items/ah_obsidia_chest"
+    },
+    "ah_obsidia_legs": {
+      "textures": "textures/items/ah_obsidia_legs"
+    },
+    "ah_obsidia_boots": {
+      "textures": "textures/items/ah_obsidia_boots"
+    },
+    "ah_pearlguard_helmet": {
+      "textures": "textures/items/ah_pearlguard_helmet"
+    },
+    "ah_pearlguard_chest": {
+      "textures": "textures/items/ah_pearlguard_chest"
+    },
+    "ah_pearlguard_legs": {
+      "textures": "textures/items/ah_pearlguard_legs"
+    },
+    "ah_pearlguard_boots": {
+      "textures": "textures/items/ah_pearlguard_boots"
+    },
+    "ah_hexley_helmet": {
+      "textures": "textures/items/ah_hexley_helmet"
+    },
+    "ah_hexley_chest": {
+      "textures": "textures/items/ah_hexley_chest"
+    },
+    "ah_hexley_legs": {
+      "textures": "textures/items/ah_hexley_legs"
+    },
+    "ah_hexley_boots": {
+      "textures": "textures/items/ah_hexley_boots"
+    },
+    "ah_swarmkeeper_helmet": {
+      "textures": "textures/items/ah_swarmkeeper_helmet"
+    },
+    "ah_swarmkeeper_chest": {
+      "textures": "textures/items/ah_swarmkeeper_chest"
+    },
+    "ah_swarmkeeper_legs": {
+      "textures": "textures/items/ah_swarmkeeper_legs"
+    },
+    "ah_swarmkeeper_boots": {
+      "textures": "textures/items/ah_swarmkeeper_boots"
+    },
+    "ah_quickdraw_helmet": {
+      "textures": "textures/items/ah_quickdraw_helmet"
+    },
+    "ah_quickdraw_chest": {
+      "textures": "textures/items/ah_quickdraw_chest"
+    },
+    "ah_quickdraw_legs": {
+      "textures": "textures/items/ah_quickdraw_legs"
+    },
+    "ah_quickdraw_boots": {
+      "textures": "textures/items/ah_quickdraw_boots"
+    },
+    "ah_mirrorjack_helmet": {
+      "textures": "textures/items/ah_mirrorjack_helmet"
+    },
+    "ah_mirrorjack_chest": {
+      "textures": "textures/items/ah_mirrorjack_chest"
+    },
+    "ah_mirrorjack_legs": {
+      "textures": "textures/items/ah_mirrorjack_legs"
+    },
+    "ah_mirrorjack_boots": {
+      "textures": "textures/items/ah_mirrorjack_boots"
+    },
+    "ah_magnetta_helmet": {
+      "textures": "textures/items/ah_magnetta_helmet"
+    },
+    "ah_magnetta_chest": {
+      "textures": "textures/items/ah_magnetta_chest"
+    },
+    "ah_magnetta_legs": {
+      "textures": "textures/items/ah_magnetta_legs"
+    },
+    "ah_magnetta_boots": {
+      "textures": "textures/items/ah_magnetta_boots"
     },
     "ah_boulderheart_helmet": {
       "textures": "textures/items/ah_boulderheart_helmet"
@@ -230,6 +458,138 @@
     "ah_meridian_boots": {
       "textures": "textures/items/ah_meridian_boots"
     },
+    "ah_anviladisa_helmet": {
+      "textures": "textures/items/ah_anviladisa_helmet"
+    },
+    "ah_anviladisa_chest": {
+      "textures": "textures/items/ah_anviladisa_chest"
+    },
+    "ah_anviladisa_legs": {
+      "textures": "textures/items/ah_anviladisa_legs"
+    },
+    "ah_anviladisa_boots": {
+      "textures": "textures/items/ah_anviladisa_boots"
+    },
+    "ah_razorpelt_helmet": {
+      "textures": "textures/items/ah_razorpelt_helmet"
+    },
+    "ah_razorpelt_chest": {
+      "textures": "textures/items/ah_razorpelt_chest"
+    },
+    "ah_razorpelt_legs": {
+      "textures": "textures/items/ah_razorpelt_legs"
+    },
+    "ah_razorpelt_boots": {
+      "textures": "textures/items/ah_razorpelt_boots"
+    },
+    "ah_colossa_helmet": {
+      "textures": "textures/items/ah_colossa_helmet"
+    },
+    "ah_colossa_chest": {
+      "textures": "textures/items/ah_colossa_chest"
+    },
+    "ah_colossa_legs": {
+      "textures": "textures/items/ah_colossa_legs"
+    },
+    "ah_colossa_boots": {
+      "textures": "textures/items/ah_colossa_boots"
+    },
+    "ah_voidchild_helmet": {
+      "textures": "textures/items/ah_voidchild_helmet"
+    },
+    "ah_voidchild_chest": {
+      "textures": "textures/items/ah_voidchild_chest"
+    },
+    "ah_voidchild_legs": {
+      "textures": "textures/items/ah_voidchild_legs"
+    },
+    "ah_voidchild_boots": {
+      "textures": "textures/items/ah_voidchild_boots"
+    },
+    "ah_tempest_helmet": {
+      "textures": "textures/items/ah_tempest_helmet"
+    },
+    "ah_tempest_chest": {
+      "textures": "textures/items/ah_tempest_chest"
+    },
+    "ah_tempest_legs": {
+      "textures": "textures/items/ah_tempest_legs"
+    },
+    "ah_tempest_boots": {
+      "textures": "textures/items/ah_tempest_boots"
+    },
+    "ah_pyrrha_helmet": {
+      "textures": "textures/items/ah_pyrrha_helmet"
+    },
+    "ah_pyrrha_chest": {
+      "textures": "textures/items/ah_pyrrha_chest"
+    },
+    "ah_pyrrha_legs": {
+      "textures": "textures/items/ah_pyrrha_legs"
+    },
+    "ah_pyrrha_boots": {
+      "textures": "textures/items/ah_pyrrha_boots"
+    },
+    "ah_rimewright_helmet": {
+      "textures": "textures/items/ah_rimewright_helmet"
+    },
+    "ah_rimewright_chest": {
+      "textures": "textures/items/ah_rimewright_chest"
+    },
+    "ah_rimewright_legs": {
+      "textures": "textures/items/ah_rimewright_legs"
+    },
+    "ah_rimewright_boots": {
+      "textures": "textures/items/ah_rimewright_boots"
+    },
+    "ah_gravewalker_helmet": {
+      "textures": "textures/items/ah_gravewalker_helmet"
+    },
+    "ah_gravewalker_chest": {
+      "textures": "textures/items/ah_gravewalker_chest"
+    },
+    "ah_gravewalker_legs": {
+      "textures": "textures/items/ah_gravewalker_legs"
+    },
+    "ah_gravewalker_boots": {
+      "textures": "textures/items/ah_gravewalker_boots"
+    },
+    "ah_psalm_helmet": {
+      "textures": "textures/items/ah_psalm_helmet"
+    },
+    "ah_psalm_chest": {
+      "textures": "textures/items/ah_psalm_chest"
+    },
+    "ah_psalm_legs": {
+      "textures": "textures/items/ah_psalm_legs"
+    },
+    "ah_psalm_boots": {
+      "textures": "textures/items/ah_psalm_boots"
+    },
+    "ah_warforge_helmet": {
+      "textures": "textures/items/ah_warforge_helmet"
+    },
+    "ah_warforge_chest": {
+      "textures": "textures/items/ah_warforge_chest"
+    },
+    "ah_warforge_legs": {
+      "textures": "textures/items/ah_warforge_legs"
+    },
+    "ah_warforge_boots": {
+      "textures": "textures/items/ah_warforge_boots"
+    },
+    "ah_zephyrking_helmet": {
+      "textures": "textures/items/ah_zephyrking_helmet"
+    },
+    "ah_zephyrking_chest": {
+      "textures": "textures/items/ah_zephyrking_chest"
+    },
+    "ah_zephyrking_legs": {
+      "textures": "textures/items/ah_zephyrking_legs"
+    },
+    "ah_zephyrking_boots": {
+      "textures": "textures/items/ah_zephyrking_boots"
+    },
     "ah_graveclock_helmet": {
       "textures": "textures/items/ah_graveclock_helmet"
     },
@@ -289,6 +649,78 @@
     },
     "ah_lastward_boots": {
       "textures": "textures/items/ah_lastward_boots"
+    },
+    "ah_eclipsa_helmet": {
+      "textures": "textures/items/ah_eclipsa_helmet"
+    },
+    "ah_eclipsa_chest": {
+      "textures": "textures/items/ah_eclipsa_chest"
+    },
+    "ah_eclipsa_legs": {
+      "textures": "textures/items/ah_eclipsa_legs"
+    },
+    "ah_eclipsa_boots": {
+      "textures": "textures/items/ah_eclipsa_boots"
+    },
+    "ah_primewarden_helmet": {
+      "textures": "textures/items/ah_primewarden_helmet"
+    },
+    "ah_primewarden_chest": {
+      "textures": "textures/items/ah_primewarden_chest"
+    },
+    "ah_primewarden_legs": {
+      "textures": "textures/items/ah_primewarden_legs"
+    },
+    "ah_primewarden_boots": {
+      "textures": "textures/items/ah_primewarden_boots"
+    },
+    "ah_novaheart_helmet": {
+      "textures": "textures/items/ah_novaheart_helmet"
+    },
+    "ah_novaheart_chest": {
+      "textures": "textures/items/ah_novaheart_chest"
+    },
+    "ah_novaheart_legs": {
+      "textures": "textures/items/ah_novaheart_legs"
+    },
+    "ah_novaheart_boots": {
+      "textures": "textures/items/ah_novaheart_boots"
+    },
+    "ah_chronarch_helmet": {
+      "textures": "textures/items/ah_chronarch_helmet"
+    },
+    "ah_chronarch_chest": {
+      "textures": "textures/items/ah_chronarch_chest"
+    },
+    "ah_chronarch_legs": {
+      "textures": "textures/items/ah_chronarch_legs"
+    },
+    "ah_chronarch_boots": {
+      "textures": "textures/items/ah_chronarch_boots"
+    },
+    "ah_worldroot_helmet": {
+      "textures": "textures/items/ah_worldroot_helmet"
+    },
+    "ah_worldroot_chest": {
+      "textures": "textures/items/ah_worldroot_chest"
+    },
+    "ah_worldroot_legs": {
+      "textures": "textures/items/ah_worldroot_legs"
+    },
+    "ah_worldroot_boots": {
+      "textures": "textures/items/ah_worldroot_boots"
+    },
+    "ah_riftqueen_helmet": {
+      "textures": "textures/items/ah_riftqueen_helmet"
+    },
+    "ah_riftqueen_chest": {
+      "textures": "textures/items/ah_riftqueen_chest"
+    },
+    "ah_riftqueen_legs": {
+      "textures": "textures/items/ah_riftqueen_legs"
+    },
+    "ah_riftqueen_boots": {
+      "textures": "textures/items/ah_riftqueen_boots"
     },
     "ah_dossier": {
       "textures": "textures/items/ah_dossier"

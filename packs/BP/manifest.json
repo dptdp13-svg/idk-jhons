@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Original Heroes (Behaviour)",
-    "description": "24 original superheroes. Open the Hero Dossier to suit up.",
+    "description": "60 original superheroes. Open the Hero Dossier to suit up.",
     "uuid": "c803f1d7-2e52-5af5-b7bf-1c875e0c4119",
     "version": [
       0,
-      2,
+      3,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "5bf4457c-0c8a-5928-a238-944dc530cfd7",
       "version": [
         0,
-        2,
+        3,
         0
       ]
     },
@@ -32,7 +32,7 @@
       "uuid": "1543627f-4c5a-57de-b6db-f437050adb28",
       "version": [
         0,
-        2,
+        3,
         0
       ]
     }
@@ -50,7 +50,7 @@
       "uuid": "4fa196cf-1a4c-555a-8d5b-e50ac067e7af",
       "version": [
         0,
-        2,
+        3,
         0
       ]
     }
