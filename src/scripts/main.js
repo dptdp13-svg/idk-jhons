@@ -335,6 +335,7 @@ const ABILITIES = {
       const ally = player.dimension.spawnEntity(a.mob, along(player.location, { x: 1, y: 0, z: 0 }, i + 1));
       if (a.tame) ally.getComponent("minecraft:tameable")?.tame(player);
       ally.addTag(ALLY);
+      ally.setDynamicProperty("ah:owner", player.id);
       ally.setDynamicProperty("ah:expires", world.getAbsoluteTime() + a.duration * 20);
     }
     return true;
@@ -490,11 +491,21 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   else summonVillain(source, itemStack.typeId);
 });
 
+/** The player behind an attacker: the attacker itself, or whoever summoned it. */
+function playerBehind(entity) {
+  try {
+    if (entity?.typeId === "minecraft:player") return entity;
+    if (!entity?.hasTag(ALLY)) return undefined;
+    const owner = entity.getDynamicProperty("ah:owner");
+    return world.getAllPlayers().find((p) => p.id === owner);
+  } catch { return undefined; } // attacker no longer loaded
+}
+
 // Fire and falls do not name a killer, so remember who hit each hunted mob last.
 const lastHit = new Map(); // mob id -> { player, tick }
 world.afterEvents.entityHurt.subscribe(({ hurtEntity, damageSource }) => {
-  const by = damageSource.damagingEntity;
-  if (by?.typeId !== "minecraft:player") return;
+  const by = playerBehind(damageSource.damagingEntity);
+  if (!by) return;
   try {
     if (HUNTED.has(hurtEntity.typeId.replace("minecraft:", "").replace("_v2", ""))) {
       lastHit.set(hurtEntity.id, { player: by, tick: system.currentTick });
@@ -513,10 +524,10 @@ world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
   if (!HUNTED.has(mob)) return;
   const recent = lastHit.get(deadEntity.id);
   lastHit.delete(deadEntity.id);
-  const killer = damageSource.damagingEntity
+  const killer = playerBehind(damageSource.damagingEntity)
     ?? (recent && system.currentTick - recent.tick <= 200 ? recent.player : undefined);
   // everyone who was in a boss fight gets the credit, whatever landed the last hit
-  let credited = killer?.typeId === "minecraft:player" ? [killer] : [];
+  let credited = killer ? [killer] : [];
   if (mob.startsWith("ah:")) {
     try { credited = deadEntity.dimension.getPlayers({ location: deadEntity.location, maxDistance: 48 }); } catch { /* gone */ }
   }

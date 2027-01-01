@@ -23,7 +23,7 @@ writeFileSync("sim/roster.mjs", readFileSync("roster.js", "utf8"));
 const s = await import("./sim/stub.mjs"); await import("./sim/main.mjs"); const { HEROES } = await import("./sim/roster.mjs");
 const p0 = { x: 0, y: 64, z: 0 };
 const mob = { location: { x: 2, y: 64, z: 2 }, isValid: true, tryTeleport: () => true, getComponent: (n) => (n === "minecraft:health" ? {} : undefined), applyDamage(){}, applyKnockback(){}, addEffect(){}, setOnFire(){} };
-const dim = { id: "overworld", spawnParticle(){}, spawnEntity: () => ({ ...mob, remove(){}, addTag(){}, setDynamicProperty(){}, getComponent: () => ({ tame(){} }) }), spawnItem(){}, getEntities: () => [mob], getPlayers: () => [player] };
+const dim = { id: "overworld", spawnParticle(){}, spawnEntity: () => ({ ...mob, remove(){}, addTag(){}, setDynamicProperty(){}, hasTag: () => true, getComponent: () => ({ tame(){} }) }), spawnItem(){}, getEntities: () => [mob], getPlayers: () => [player] };
 let gear = {}, bag = [];
 const player = { id: "1", typeId: "minecraft:player", isSneaking: false, location: p0, dimension: dim,
   getComponent: (n) => n.endsWith("equippable") ? { getEquipment: (k) => gear[k], setEquipment: (k, v) => { gear[k] = v; } }
@@ -154,3 +154,14 @@ s.system.currentTick += 500;
 s.handlers.die({ deadEntity: burnt("z2"), damageSource: {} });
 assert.equal(props["ah:kills:zombie"], before + 1);
 console.log("burn kills counted OK");
+
+// a summoned helper's kill counts for its owner; a wild mob's does not
+const helper = (tag) => ({ typeId: "minecraft:wolf", hasTag: () => tag, getDynamicProperty: () => player.id });
+const count = () => Number(props["ah:kills:zombie"] ?? 0);
+s.players.length = 0; s.players.push(player);
+let was = count();
+s.handlers.die({ deadEntity: burnt("z3"), damageSource: { damagingEntity: helper(true) } });
+assert.equal(count(), was + 1);
+s.handlers.die({ deadEntity: burnt("z4"), damageSource: { damagingEntity: helper(false) } });
+assert.equal(count(), was + 1);
+console.log("helper kills counted OK");
