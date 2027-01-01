@@ -4,6 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 python3 ../tools/build.py
+python3 links.py
 rm -rf .work && mkdir .work
 cp ../packs/BP/scripts/*.js smoke.mjs ids.mjs .work/
 cd .work
