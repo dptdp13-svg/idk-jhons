@@ -5,12 +5,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from suits import paint
+from villain_parts import PARTS
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, PACKS, DIST = ROOT / "src", ROOT / "packs", ROOT / "dist"
 BP, RP = PACKS / "BP", PACKS / "RP"
 NS = "ah"
-VERSION = [0, 7, 1]
+VERSION = [0, 8, 0]
 ENGINE = [1, 21, 90]
 PIECES = {  # suffix: (label, slot, protection, geometry, layer variable, texture layer)
     "helmet": ("Mask", "slot.armor.head", 2, "helmet", "helmet_layer_visible", 1),
@@ -108,34 +109,47 @@ CUBES = {  # bone: (pivot, cube origin, size, uv)
     "leftArm": ([5, 22, 0], [4, 12, -2], [4, 12, 4], [32, 48]),
     "rightLeg": ([-2, 12, 0], [-4, 0, -2], [4, 12, 4], [0, 16]),
     "leftLeg": ([2, 12, 0], [0, 0, -2], [4, 12, 4], [16, 48]),
-    "hornRight": ([0, 24, 0], [-5, 30, -1], [2, 5, 2], [56, 0]),
-    "hornLeft": ([0, 24, 0], [3, 30, -1], [2, 5, 2], [56, 0]),
 }
 
 def villain_texture(v):
     p, s, a = (rgba(c) for c in v["colors"])
-    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     for name, (_, _, (w, h, depth), (u, t)) in CUBES.items():
-        colour = a if name.startswith("horn") else p if name in ("head", "body") else shade(p, .85)
+        colour = p if name in ("head", "body") else shade(p, .85)
         box(d, u + depth, t, w * 2, depth, shade(colour, .7))
         box(d, u, t + depth, depth * 2 + w * 2, h, colour)
     box(d, 9, 11, 2, 2, a); box(d, 13, 11, 2, 2, a); box(d, 10, 14, 4, 1, s)  # face
     box(d, 20, 20, 8, 2, s); box(d, 23, 23, 2, 4, a); box(d, 20, 29, 8, 2, s)  # chest
     for x, y in ((40, 28), (32, 60), (0, 28), (16, 60)):  # fists and feet
         box(d, x, y, 16, 4, s)
-    return img
+    # extra parts are packed into shelves below the base skin
+    uvs, x, y, shelf = [], 0, 64, 0
+    for _, _, _, _, w, h, depth, colour in PARTS[v["id"]]:
+        width, height = 2 * (w + depth), depth + h
+        if x + width > 128:
+            x, y, shelf = 0, y + shelf, 0
+        assert y + height <= 128, v["id"] + ": too many parts for the texture"
+        c = {"p": p, "s": s, "a": a}.get(colour) or rgba(colour)
+        box(d, x + depth, y, w * 2, depth, shade(c, 1.15))
+        box(d, x, y + depth, width, h, c)
+        box(d, x, y + height - 1, width, 1, shade(c, .7))
+        uvs.append([x, y])
+        x, shelf = x + width, max(shelf, height)
+    return img, uvs
+
+def villain_geometry(v, uvs):
+    bones = {n: {"name": n, "pivot": pivot, "cubes": [{"origin": o, "size": size, "uv": uv}]}
+             for n, (pivot, o, size, uv) in CUBES.items()}
+    for (bone, x, y, z, w, h, depth, _), uv in zip(PARTS[v["id"]], uvs):
+        bones[bone]["cubes"].append({"origin": [x, y, z], "size": [w, h, depth], "uv": uv})
+    return {"format_version": "1.12.0", "minecraft:geometry": [{
+        "description": {"identifier": f"geometry.ah.{v['id']}", "texture_width": 128, "texture_height": 128,
+                        "visible_bounds_width": 8, "visible_bounds_height": 9, "visible_bounds_offset": [0, 3, 0]},
+        "bones": list(bones.values())}]}
 
 def build_villains(villains, atlas):
     lang = []
-    write(RP / "models/entity/villain.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [{
-        "description": {"identifier": "geometry.ah.villain", "texture_width": 64, "texture_height": 64,
-                        "visible_bounds_width": 4, "visible_bounds_height": 5, "visible_bounds_offset": [0, 2, 0]},
-        "bones": [{"name": n, "pivot": pivot, "cubes": [{"origin": o, "size": size, "uv": uv}]}
-                  for n, (pivot, o, size, uv) in CUBES.items() if not n.startswith("horn")]
-                 + [{"name": n, "parent": "head", "pivot": CUBES[n][0],
-                     "cubes": [{"origin": CUBES[n][1], "size": CUBES[n][2], "uv": CUBES[n][3]}]}
-                    for n in ("hornRight", "hornLeft")]}]})
     swing = "math.cos(query.modified_distance_moved * 38.17) * 40.0 * query.modified_move_speed"
     write(RP / "animations/villain.animation.json", {"format_version": "1.8.0", "animations": {
         "animation.ah.walk": {"loop": True, "bones": {
@@ -171,10 +185,12 @@ def build_villains(villains, atlas):
         write(BP / f"loot_tables/entities/{key}.json", {"pools": [
             {"rolls": 1, "entries": [{"type": "item", "name": f"minecraft:{i}", "functions": [
                 {"function": "set_count", "count": n}]}]} for i, n in v["loot"].items()]})
-        save(villain_texture(v), RP / f"textures/entity/{key}.png")
+        texture, uvs = villain_texture(v)
+        save(texture, RP / f"textures/entity/{key}.png")
+        write(RP / f"models/entity/{key}.geo.json", villain_geometry(v, uvs))
         write(RP / f"entity/{key}.entity.json", {"format_version": "1.10.0", "minecraft:client_entity": {"description": {
             "identifier": ident, "materials": {"default": "entity_alphatest"},
-            "textures": {"default": f"textures/entity/{key}"}, "geometry": {"default": "geometry.ah.villain"},
+            "textures": {"default": f"textures/entity/{key}"}, "geometry": {"default": f"geometry.ah.{v['id']}"},
             "animations": {"walk": "animation.ah.walk", "look": "animation.ah.look"},
             "scripts": {"animate": ["walk", "look"]},
             "render_controllers": ["controller.render.default"],

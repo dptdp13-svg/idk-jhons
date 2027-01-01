@@ -10,7 +10,7 @@
         "default": "textures/entity/ah_ironmaw"
       },
       "geometry": {
-        "default": "geometry.ah.villain"
+        "default": "geometry.ah.ironmaw"
       },
       "animations": {
         "walk": "animation.ah.walk",

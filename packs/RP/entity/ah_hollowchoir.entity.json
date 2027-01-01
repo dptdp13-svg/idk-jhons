@@ -10,7 +10,7 @@
         "default": "textures/entity/ah_hollowchoir"
       },
       "geometry": {
-        "default": "geometry.ah.villain"
+        "default": "geometry.ah.hollowchoir"
       },
       "animations": {
         "walk": "animation.ah.walk",

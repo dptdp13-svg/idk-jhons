@@ -10,7 +10,7 @@
         "default": "textures/entity/ah_clockworkjudge"
       },
       "geometry": {
-        "default": "geometry.ah.villain"
+        "default": "geometry.ah.clockworkjudge"
       },
       "animations": {
         "walk": "animation.ah.walk",

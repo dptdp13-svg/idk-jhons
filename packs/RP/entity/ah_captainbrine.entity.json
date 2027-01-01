@@ -10,7 +10,7 @@
         "default": "textures/entity/ah_captainbrine"
       },
       "geometry": {
-        "default": "geometry.ah.villain"
+        "default": "geometry.ah.captainbrine"
       },
       "animations": {
         "walk": "animation.ah.walk",

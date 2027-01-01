@@ -10,7 +10,7 @@
         "default": "textures/entity/ah_dunetyrant"
       },
       "geometry": {
-        "default": "geometry.ah.villain"
+        "default": "geometry.ah.dunetyrant"
       },
       "animations": {
         "walk": "animation.ah.walk",

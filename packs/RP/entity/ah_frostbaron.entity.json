@@ -10,7 +10,7 @@
         "default": "textures/entity/ah_frostbaron"
       },
       "geometry": {
-        "default": "geometry.ah.villain"
+        "default": "geometry.ah.frostbaron"
       },
       "animations": {
         "walk": "animation.ah.walk",

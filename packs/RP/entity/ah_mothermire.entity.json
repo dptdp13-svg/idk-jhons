@@ -10,7 +10,7 @@
         "default": "textures/entity/ah_mothermire"
       },
       "geometry": {
-        "default": "geometry.ah.villain"
+        "default": "geometry.ah.mothermire"
       },
       "animations": {
         "walk": "animation.ah.walk",

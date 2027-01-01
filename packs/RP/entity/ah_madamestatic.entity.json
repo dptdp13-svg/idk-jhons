@@ -10,7 +10,7 @@
         "default": "textures/entity/ah_madamestatic"
       },
       "geometry": {
-        "default": "geometry.ah.villain"
+        "default": "geometry.ah.madamestatic"
       },
       "animations": {
         "walk": "animation.ah.walk",

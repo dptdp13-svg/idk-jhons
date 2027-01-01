@@ -10,7 +10,7 @@
         "default": "textures/entity/ah_cindercolossus"
       },
       "geometry": {
-        "default": "geometry.ah.villain"
+        "default": "geometry.ah.cindercolossus"
       },
       "animations": {
         "walk": "animation.ah.walk",

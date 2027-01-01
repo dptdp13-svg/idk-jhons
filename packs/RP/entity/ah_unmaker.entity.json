@@ -10,7 +10,7 @@
         "default": "textures/entity/ah_unmaker"
       },
       "geometry": {
-        "default": "geometry.ah.villain"
+        "default": "geometry.ah.unmaker"
       },
       "animations": {
         "walk": "animation.ah.walk",
