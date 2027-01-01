@@ -142,3 +142,10 @@ python3 tools/build.py
 ```
 
 The suit textures, icons, items and menu entry are generated from that one entry.
+
+## Testing
+These checks run the scripts against a stand-in game, not Minecraft itself, so play-test too.
+
+```bash
+cd tests && npm install && npm test
+```

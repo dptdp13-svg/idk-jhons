@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": { "test": "sh run.sh" },
+  "devDependencies": {
+    "@minecraft/server": "2.0.0",
+    "@minecraft/server-ui": "2.0.0",
+    "@minecraft/vanilla-data": "1.26.70",
+    "typescript": "5.9.3"
+  }
+}
