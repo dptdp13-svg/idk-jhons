@@ -6,6 +6,15 @@ import { layout, CHEST, RADIUS, HEIGHT } from "./layouts.js";
 const CELL = 320; // one structure at most per cell of this many blocks
 const FAR = 1500; // The Unmaker only lives beyond this distance from spawn
 
+/** Places without a villain, with what their chest holds. */
+export const PLACES = {
+  outpost: { name: "Hero outpost", loot: [["ah:dossier", 1], ["minecraft:bread", 12], ["minecraft:iron_ingot", 10], ["minecraft:emerald", 6]] },
+  meteor: { name: "Meteor crater", loot: [["minecraft:amethyst_shard", 16], ["minecraft:diamond", 4], ["minecraft:crying_obsidian", 6]] },
+  training: { name: "Training course", loot: [["minecraft:golden_apple", 3], ["minecraft:string", 24], ["minecraft:feather", 16]] },
+  lab: { name: "Secret lab", loot: [["minecraft:redstone_block", 4], ["minecraft:copper_ingot", 32], ["minecraft:ender_pearl", 6]] },
+  monument: { name: "Hall of heroes", loot: [["ah:dossier", 1], ["minecraft:emerald_block", 3], ["minecraft:gold_ingot", 16]] },
+};
+
 const NATURAL = new Set(["grass_block", "dirt", "coarse_dirt", "podzol", "mycelium", "dirt_with_roots",
   "rooted_dirt", "stone", "granite", "diorite", "andesite", "deepslate", "tuff", "gravel", "sand",
   "red_sand", "snow", "ice", "packed_ice", "mud", "clay", "moss_block", "pale_moss_block",
@@ -31,7 +40,10 @@ export function plan(cx, cz) {
   const x = cx * CELL + 64 + (hash(cx, cz, s) % (CELL - 128));
   const z = cz * CELL + 64 + (hash(cz, cx, s + 1) % (CELL - 128));
   const roll = hash(cx, cz, s + 2);
-  if (roll % 5 === 0) return { x, z, kind: "outpost" };
+  if (roll % 3 === 0) {
+    const places = Object.keys(PLACES);
+    return { x, z, kind: places[(roll >>> 5) % places.length] };
+  }
   const common = VILLAINS.filter((v) => v.id !== "unmaker");
   const far = Math.hypot(x, z) > FAR && roll % 7 === 0;
   return { x, z, kind: far ? "unmaker" : common[(roll >>> 3) % common.length].id };
@@ -68,9 +80,7 @@ function survey(dimension, x, z) {
 
 /** @returns {any[][]} */
 function loot(kind) {
-  if (kind === "outpost") {
-    return [["ah:dossier", 1], ["minecraft:bread", 12], ["minecraft:iron_ingot", 10], ["minecraft:emerald", 6]];
-  }
+  if (PLACES[kind]) return PLACES[kind].loot;
   const villain = VILLAINS.find((v) => v.id === kind);
   return [["minecraft:diamond", 3], ["minecraft:golden_apple", 2], ["minecraft:emerald", 12],
     ...villain.recipe.slice(0, 2).map((item) => [`minecraft:${item}`, 1])];
@@ -138,7 +148,7 @@ function visit(player, cx, cz) {
     if (y === undefined) return; // not loaded yet, try again later
     if (y === null) return void world.setDynamicProperty(key, "none");
     build(dimension, { x: site.x, y, z: site.z }, site.kind);
-    world.setDynamicProperty(key, site.kind === "outpost" ? "none" : `${site.x},${y},${site.z},${site.kind}`);
+    world.setDynamicProperty(key, PLACES[site.kind] ? "none" : `${site.x},${y},${site.z},${site.kind}`);
     return;
   }
   if (saved === "none" || world.getDifficulty() === Difficulty.Peaceful) return;
@@ -162,8 +172,8 @@ system.runInterval(() => {
 system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) => {
   if (id !== "ah:build" || !sourceEntity) return;
   const kind = message.trim();
-  if (kind !== "outpost" && !VILLAINS.some((v) => v.id === kind)) {
-    /** @type {any} */ (sourceEntity).sendMessage?.(`Use one of: outpost, ${VILLAINS.map((v) => v.id).join(", ")}`);
+  if (!PLACES[kind] && !VILLAINS.some((v) => v.id === kind)) {
+    /** @type {any} */ (sourceEntity).sendMessage?.(`Use one of: ${Object.keys(PLACES).join(", ")}, ${VILLAINS.map((v) => v.id).join(", ")}`);
     return;
   }
   const p = sourceEntity.location;

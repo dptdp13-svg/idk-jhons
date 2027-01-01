@@ -1,6 +1,6 @@
 # Original Heroes: a superhero addon for Minecraft Bedrock
 
-80 original superheroes with full suits and two powers each. Version 0.10, not yet tested in the game.
+80 original superheroes with full suits and two powers each. Version 0.11, not yet tested in the game.
 
 ## Install
 Open `dist/OriginalHeroes.mcaddon` on the device that runs Minecraft, then turn on both
@@ -40,7 +40,8 @@ boss defeat, and everyone within 48 blocks gets the credit.
 The Hero Dossier has a **Villain tracker** with the direction and distance to the nearest sites.
 Villain lairs and hero outposts appear as you explore the overworld, at most one per 320 x 320
 blocks. Walk into the middle of a lair and its villain appears. Each has a loot chest; outposts
-hold a Hero Dossier and supplies. They only build on natural, fairly flat ground away from spawn,
+hold a Hero Dossier and supplies. Meteor craters, training courses, secret labs and halls of
+heroes (`meteor`, `training`, `lab`, `monument`) are loot sites without villains. They only build on natural, fairly flat ground away from spawn,
 but **back up a world you care about first**.
 
 To place one beside you for testing (cheats on):

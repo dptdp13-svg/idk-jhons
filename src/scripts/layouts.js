@@ -308,6 +308,70 @@ const DESIGNS = {
   },
 };
 
+// Places to explore that hold loot but no villain.
+Object.assign(DESIGNS, {
+  // A smoking crater around a fallen star.
+  meteor(c) {
+    c.disc(0, 0, 0, 14, "coarse_dirt");
+    for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) {
+      const d = Math.hypot(x, z);
+      if (d > 8 && d < 13) for (let y = 1; y <= Math.round(3 - Math.abs(d - 10.5)) + (mix(x, 0, z, 5) ? 1 : 0); y++)
+        c.set(x, y, z, mix(x, y, z, 6) ? "magma" : mix(z, y, x, 3) ? "blackstone" : "coarse_dirt");
+    }
+    for (let y = 0; y <= 8; y++) for (let x = -5; x <= 5; x++) for (let z = -5; z <= 5; z++)
+      if (Math.hypot(x, y - 4, z) <= 4.6) c.set(x, y + 1, z - 10, mix(x, y, z, 7) ? "crying_obsidian" : mix(z, x, y, 5) ? "amethyst_block" : "obsidian");
+    c.line([1, 8, -11], [9, 20, -15], "black_stained_glass", 1);
+    for (const [x, z] of [[6, 4], [-7, 2], [4, -5], [-5, -4]]) c.set(x, 1, z, "campfire");
+  },
+
+  // An obstacle course: rising platforms, rings and a lookout.
+  training(c) {
+    c.disc(0, 0, 0, 14, "smooth_stone"); c.disc(0, 0, 0, 10, "red_concrete", 8.5);
+    [[10, 4, 2], [9, -3, 4], [6, -9, 6], [0, -11, 8], [-6, -9, 10], [-9, -3, 12], [-10, 4, 14]].forEach(([x, z, h], i) => {
+      c.box(x, 1, z, x, h - 1, z, "polished_andesite");
+      c.box(x - 1, h, z - 1, x + 1, h, z + 1, i % 2 ? "yellow_concrete" : "blue_concrete");
+    });
+    c.box(-11, 1, 7, -9, 16, 9, "stone_bricks"); c.box(-12, 17, 6, -8, 17, 10, "spruce_planks"); c.set(-10, 18, 8, "sea_lantern");
+    for (const z of [-2, 4]) for (let x = -6; x <= 6; x++) for (let y = 7; y <= 15; y++) {
+      const d = Math.hypot(x, y - 11);
+      if (d > 2.6 && d <= 3.6) c.set(x, y, z - 4, "gold_block");
+    }
+    for (const x of [6, 10]) for (const z of [8, 11]) { c.box(x, 1, z, x, 2, z, "hay_block"); c.set(x, 3, z, "carved_pumpkin"); }
+  },
+
+  // A half-hidden laboratory with specimen tanks.
+  lab(c) {
+    c.box(-11, 0, -14, 11, 0, 8, "smooth_quartz");
+    c.box(-11, 1, -14, 11, 7, -13, "white_concrete");
+    for (const s of [-1, 1]) {
+      c.box(s * 11, 1, -14, s * 11, 5, 8, "white_concrete"); c.box(s * 11, 2, -10, s * 11, 3, 4, "light_blue_stained_glass");
+      for (const z of [-9, -2, 5]) {
+        c.box(s * 8 - 1, 1, z - 1, s * 8 + 1, 1, z + 1, "iron_block"); c.box(s * 8 - 1, 6, z - 1, s * 8 + 1, 6, z + 1, "iron_block");
+        c.box(s * 8 - 1, 2, z - 1, s * 8 + 1, 5, z + 1, "lime_stained_glass"); c.box(s * 8, 2, z, s * 8, 5, z, "verdant_froglight");
+      }
+    }
+    for (const z of [-14, -7, 0, 8]) c.box(-11, 8, z, 11, 8, z, "iron_block");
+    for (const x of [-6, 0, 6]) for (const z of [-11, -4]) c.set(x, 7, z, "sea_lantern");
+    c.box(-4, 1, -12, 4, 2, -11, "iron_block"); for (let x = -4; x <= 4; x += 2) c.box(x, 3, -12, x, 4, -12, "black_stained_glass");
+  },
+
+  // A quiet hall of statues to heroes.
+  monument(c) {
+    c.disc(0, 0, 0, 14, "polished_diorite"); c.box(-2, 0, -13, 2, 0, 14, "blue_concrete");
+    for (const s of [-1, 1]) for (const z of [-7, 0, 7]) {
+      const x = s * 8, cape = z === 0 ? "red_wool" : "blue_wool";
+      c.box(x - 2, 1, z - 1, x + 2, 2, z + 1, "chiseled_stone_bricks");
+      c.box(x - 1, 3, z, x - 1, 5, z, "smooth_stone"); c.box(x + 1, 3, z, x + 1, 5, z, "smooth_stone");
+      c.box(x - 1, 6, z, x + 1, 9, z, "stone"); c.box(x - 2, 7, z, x - 2, 9, z, "smooth_stone"); c.box(x + 2, 9, z, x + 2, 12, z, "smooth_stone");
+      c.box(x - 1, 10, z - 1, x + 1, 12, z, "smooth_stone"); c.box(x - 1, 3, z - 1, x + 1, 9, z - 1, cape);
+    }
+    for (const x of [-6, -2, 2, 6]) c.cylinder(x, 1, 10, -12, 0.8, "quartz_pillar");
+    c.box(-8, 11, -13, 8, 11, -11, "smooth_quartz");
+    for (let i = 0; i < 4; i++) c.box(-7 + i * 2, 12 + i, -13, 7 - i * 2, 12 + i, -11, "smooth_quartz");
+    c.box(0, 16, -12, 0, 17, -12, "gold_block"); c.set(0, 18, -12, "sea_lantern");
+  },
+});
+
 /** Turns the block map into as few fills as a simple greedy pass manages. */
 function pack(map) {
   const rows = new Map(); // "y,z,block" -> sorted x runs

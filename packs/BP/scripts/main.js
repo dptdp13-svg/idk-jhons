@@ -3,7 +3,7 @@ import { ActionFormData } from "@minecraft/server-ui";
 import { HEROES } from "./roster.js";
 import { VILLAINS } from "./villaindata.js";
 import { summonVillain } from "./villains.js";
-import { nearestSites } from "./lairs.js";
+import { nearestSites, PLACES } from "./lairs.js";
 
 const SLOTS = { Head: "helmet", Chest: "chest", Legs: "legs", Feet: "boots" };
 const BY_ID = new Map(HEROES.map((h) => [h.id, h]));
@@ -152,7 +152,7 @@ const HELP = [
   "§6Getting a hero§r", "Pick a tier, then a hero, to see its challenge. Defeat the mobs, carry the items and claim.", "",
   "§6Using powers§r", "Suit up, then use the Power Core. Sneak and use it for the second power.", "",
   "§6Villains§r", "Walk into a lair, or craft a signal. Legend heroes each need a villain beaten.", "",
-  "§6Outposts§r", "They hold a Dossier and supplies.",
+  "§6Places to explore§r", "Outposts, craters, training courses, labs and halls of heroes all hold loot.",
 ].join("\n");
 
 async function showHelp(player) {
@@ -161,7 +161,7 @@ async function showHelp(player) {
 }
 
 async function showTracker(player) {
-  const name = (kind) => kind === "outpost" ? "Hero outpost" : VILLAINS.find((v) => v.id === kind).name;
+  const name = (kind) => PLACES[kind]?.name ?? VILLAINS.find((v) => v.id === kind).name;
   const lines = player.dimension.id !== "minecraft:overworld" ? ["Lairs are only in the overworld."]
     : nearestSites(player).map((s) =>
       `§6${name(s.kind)}§r${s.built ? " §a(built)§r" : ""}\n  ${s.distance} blocks ${s.direction}  (x ${s.x}, z ${s.z})`);
