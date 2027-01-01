@@ -1,6 +1,6 @@
 # Original Heroes: a superhero addon for Minecraft Bedrock
 
-60 original superheroes with full suits and two powers each. Version 0.9, not yet tested in the game.
+80 original superheroes with full suits and two powers each. Version 0.10, not yet tested in the game.
 
 ## Install
 Open `dist/OriginalHeroes.mcaddon` on the device that runs Minecraft, then turn on both
@@ -65,6 +65,11 @@ To place one beside you for testing (cheats on):
 | Sgt. Sparrow | Rookie | Flare Shot / Scout Hop | 20 zombie | 24 iron ingot |
 | Patchwork | Rookie | Thread Pull / Stitch Up | 20 skeleton | 48 copper ingot |
 | Gearfist | Rookie | Gear Slam / Piston Rush | 20 spider | 8 emerald |
+| Redline Rosa | Rookie | Hard Shift / Redline | 25 zombie | 32 iron ingot |
+| Geyser Gus | Rookie | Geyser / Warm Spring | 25 skeleton | 64 copper ingot |
+| Hookline Harper | Rookie | Reel In / Gaff Throw | 25 spider | 12 emerald |
+| Catapult Cass | Rookie | Seesaw / Self Launch | 25 husk | 12 gold ingot |
+| Pinball Priya | Rookie | Ricochet Run / Flipper | 25 zombie | 32 iron ingot |
 | Cinderwing | Veteran | Ember Lance / Flame Flight | 40 blaze | 24 blaze rod, 32 magma |
 | Tidewarden | Veteran | Riptide / Sea Mend | 40 drowned, 10 guardian | 4 nautilus shell |
 | Volt Courier | Veteran | Arc Dash / Called Strike | 40 creeper | 32 gold ingot, 8 redstone block |
@@ -83,6 +88,12 @@ To place one beside you for testing (cheats on):
 | Quickdraw Vega | Veteran | Trick Shot / Sidestep | 35 stray | 32 amethyst shard |
 | Mirrorjack | Veteran | Mirror Step / Refraction | 35 witch | 32 glowstone |
 | Magnetta | Veteran | Draw In / Repel | 35 blaze | 16 blaze rod |
+| Hailstorm Hettie | Veteran | Hail Drop / Frost Coat | 40 creeper | 16 redstone block |
+| Chainbreaker Mo | Veteran | Chain Haul / Link Slam | 40 drowned | 32 prismarine crystals |
+| Switchback | Veteran | Trade Places / Cut Corner | 40 witch | 48 glowstone |
+| Starling | Veteran | Flock Strike / Murmuration | 40 blaze | 20 blaze rod |
+| Rumble Rafferty | Veteran | Downbeat / Drum Roll | 40 stray | 48 amethyst shard |
+| Magpie | Veteran | Snatch / Sleight | 40 creeper | 16 redstone block |
 | Boulderheart | Elite | Faultline / Rockslide Leap | 3 ravager, 30 vindicator | 4 diamond block |
 | Nightjar | Elite | Shadow Step / Nightfall | 60 enderman | 32 ender pearl, 32 obsidian |
 | Sunsmith | Elite | Solar Rivet / Dawn Rig | 60 blaze, 5 piglin brute | 16 gold block |
@@ -101,6 +112,12 @@ To place one beside you for testing (cheats on):
 | Psalm | Elite | Mind Lift / Mind Push | 50 vindicator | 16 emerald block |
 | Warforge | Elite | Hammerfall / Forge Sentry | 50 ghast | 6 ghast tear |
 | Zephyr King | Elite | Cyclone / Sky Throne | 8 piglin brute | 16 gold block |
+| Skyfall Imani | Elite | Falling Star / Launch Off | 55 enderman | 5 diamond block |
+| Overclock Oda | Elite | Overclock / Spark Burst | 55 wither skeleton | 64 obsidian |
+| Thorn Knight | Elite | Vine Lash / Green Oath | 55 vindicator | 24 emerald block |
+| Duchess Dusk | Elite | Last Dance / Change Partners | 55 ghast | 8 ghast tear |
+| Boilerplate | Elite | Pressure Vent / Mortar Shot | 55 enderman | 5 diamond block |
+| Aurora Ranger | Elite | Northern Lights / Glow Trail | 55 wither skeleton | 64 obsidian |
 | Graveclock | Legend | Stopped Second / Rewind | 1 warden, 1 Ironmaw | 4 clock, 8 echo shard |
 | Starwell | Legend | Collapse / Orbit | 1 ender dragon, 1 The Unmaker | 2 nether star, 8 dragon breath |
 | Ashen Regent | Legend | Cinder Decree / Scorched Court | 1 wither, 1 Madame Static | 2 netherite ingot |
@@ -112,6 +129,9 @@ To place one beside you for testing (cheats on):
 | Chronarch | Legend | Time Stop / Undo | 2 warden, 1 The Frost Baron | 12 echo shard |
 | Worldroot | Legend | Root Quake / Bloom | 3 wither, 1 The Hollow Choir | 3 netherite ingot |
 | Rift Queen | Legend | Rift / Unmake Gravity | 2 ender dragon, 1 The Unmaker | 2 nether star |
+| Comet Keeper | Legend | Comet Fall / Tail Ride | 1 Mother Mire | 3 netherite ingot |
+| Cataclysm Kid | Legend | Doomfall / Tantrum | 1 Cinder Colossus | 2 nether star |
+| Paradox | Legend | Cause and Effect / Every Timeline | 1 The Clockwork Judge | 16 echo shard |
 
 ## Add a hero
 Add an entry to `src/roster.json`, then run (needs Python with Pillow):

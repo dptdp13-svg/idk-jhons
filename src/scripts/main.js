@@ -236,6 +236,67 @@ const softLanding = (player, seconds) =>
 
 // Each ability returns false when it did nothing, so no cooldown is charged.
 const ABILITIES = {
+  meteor(player, a) {
+    const at = firstTarget(player, a.range)?.entity.location
+      ?? player.getBlockFromViewDirection({ maxDistance: a.range })?.block.location;
+    if (!at) return false;
+    for (let y = 12; y >= 0; y -= 0.8) particle(player.dimension, a.particle, { x: at.x, y: at.y + y, z: at.z });
+    particle(player.dimension, "minecraft:large_explosion", at);
+    for (const e of player.dimension.getEntities({ location: at, maxDistance: a.radius, excludeTypes: IGNORE, excludeTags: [ALLY] })) {
+      hurt(e, a.damage, player);
+      if (e.isValid && a.fire) e.setOnFire(a.fire, true);
+    }
+    player.playSound("random.explode");
+    return true;
+  },
+  barrage(player, a) {
+    const targets = nearby(player, a.radius).filter((e) => e.getComponent("minecraft:health")).slice(0, a.targets);
+    if (!targets.length) return false;
+    const from = player.getHeadLocation();
+    for (const e of targets) {
+      const to = e.location;
+      for (let i = 1; i <= 10; i++) {
+        const t = i / 10;
+        particle(player.dimension, a.particle, { x: from.x + (to.x - from.x) * t, y: from.y + (to.y + 1 - from.y) * t, z: from.z + (to.z - from.z) * t });
+      }
+      hurt(e, a.damage, player);
+    }
+    player.playSound("random.bow");
+    return true;
+  },
+  yank(player, a) {
+    const hit = firstTarget(player, a.range);
+    if (!hit) return false;
+    beam(player, a, hit.distance);
+    shove(hit.entity, player.location, -Math.min(3, hit.distance * 0.18), 0.4); // negative pulls closer
+    hurt(hit.entity, a.damage, player);
+    return true;
+  },
+  swap(player, a) {
+    const target = firstTarget(player, a.range)?.entity;
+    if (!target) return false;
+    const mine = player.location, theirs = target.location;
+    if (!player.tryTeleport(theirs, { checkForBlocks: true })) return false;
+    target.tryTeleport(mine, { checkForBlocks: true });
+    player.playSound("mob.endermen.portal");
+    return true;
+  },
+  frenzy(player, a) {
+    for (const [effect, amplifier] of /** @type {[string, number][]} */ ([["strength", 2], ["speed", 2], ["haste", 2], ["resistance", 0]])) {
+      player.addEffect(effect, a.duration * 20, { amplifier });
+    }
+    player.playSound("mob.ravager.roar");
+    return true;
+  },
+  launch(player, a) {
+    for (const e of nearby(player, a.radius)) {
+      shove(e, player.location, 0.2, 1.4);
+      hurt(e, a.damage, player);
+    }
+    ring(player, a);
+    player.playSound("random.explode");
+    return true;
+  },
   swing(player) {
     const dir = player.getViewDirection();
     player.applyKnockback({ x: dir.x * 2.2, z: dir.z * 2.2 }, Math.max(0.5, dir.y + 0.6));

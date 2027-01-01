@@ -597,6 +597,234 @@ export const HEROES = [
     }
   },
   {
+    "id": "redline",
+    "name": "Redline Rosa",
+    "tagline": "An engine tuner with no off switch",
+    "colors": [
+      "#b80c09",
+      "#141301",
+      "#f4f4f4"
+    ],
+    "emblem": "bolt",
+    "mask": "open",
+    "passives": [
+      [
+        "speed",
+        1
+      ],
+      [
+        "jump_boost",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "dash",
+      "label": "Hard Shift",
+      "cooldown": 3,
+      "damage": 8,
+      "force": 3.5,
+      "particle": "minecraft:electric_spark_particle"
+    },
+    "secondary": {
+      "type": "frenzy",
+      "label": "Redline",
+      "cooldown": 30,
+      "duration": 12
+    },
+    "unlock": {
+      "tier": "Rookie",
+      "kills": {
+        "zombie": 25
+      },
+      "items": {
+        "iron_ingot": 32
+      }
+    }
+  },
+  {
+    "id": "geysergus",
+    "name": "Geyser Gus",
+    "tagline": "A plumber who found something under the town",
+    "colors": [
+      "#1d7874",
+      "#ee964b",
+      "#f4f1de"
+    ],
+    "emblem": "wave",
+    "mask": "open",
+    "passives": [
+      [
+        "water_breathing",
+        0
+      ],
+      [
+        "resistance",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "launch",
+      "label": "Geyser",
+      "cooldown": 10,
+      "damage": 5,
+      "radius": 7,
+      "particle": "minecraft:endrod"
+    },
+    "secondary": {
+      "type": "heal",
+      "label": "Warm Spring",
+      "cooldown": 18,
+      "radius": 7
+    },
+    "unlock": {
+      "tier": "Rookie",
+      "kills": {
+        "skeleton": 25
+      },
+      "items": {
+        "copper_ingot": 64
+      }
+    }
+  },
+  {
+    "id": "hookline",
+    "name": "Hookline Harper",
+    "tagline": "Trawler hand with a very long reach",
+    "colors": [
+      "#264653",
+      "#e9c46a",
+      "#f4a261"
+    ],
+    "emblem": "wave",
+    "mask": "open",
+    "passives": [
+      [
+        "water_breathing",
+        0
+      ],
+      [
+        "strength",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "yank",
+      "label": "Reel In",
+      "cooldown": 4,
+      "damage": 5,
+      "range": 24,
+      "particle": "minecraft:villager_happy"
+    },
+    "secondary": {
+      "type": "bolt",
+      "label": "Gaff Throw",
+      "cooldown": 3,
+      "damage": 9,
+      "range": 28,
+      "particle": "minecraft:critical_hit_emitter"
+    },
+    "unlock": {
+      "tier": "Rookie",
+      "kills": {
+        "spider": 25
+      },
+      "items": {
+        "emerald": 12
+      }
+    }
+  },
+  {
+    "id": "catapult",
+    "name": "Catapult Cass",
+    "tagline": "Siege engineering as a hobby",
+    "colors": [
+      "#7f5539",
+      "#b08968",
+      "#ede0d4"
+    ],
+    "emblem": "diamond",
+    "mask": "open",
+    "passives": [
+      [
+        "strength",
+        1
+      ],
+      [
+        "jump_boost",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "launch",
+      "label": "Seesaw",
+      "cooldown": 10,
+      "damage": 5,
+      "radius": 7,
+      "particle": "minecraft:critical_hit_emitter"
+    },
+    "secondary": {
+      "type": "leap",
+      "label": "Self Launch",
+      "cooldown": 6,
+      "force": 1.6,
+      "up": 1.2
+    },
+    "unlock": {
+      "tier": "Rookie",
+      "kills": {
+        "husk": 25
+      },
+      "items": {
+        "gold_ingot": 12
+      }
+    }
+  },
+  {
+    "id": "pinball",
+    "name": "Pinball Priya",
+    "tagline": "Bounces first, aims later",
+    "colors": [
+      "#7209b7",
+      "#4cc9f0",
+      "#f72585"
+    ],
+    "emblem": "star",
+    "mask": "domino",
+    "passives": [
+      [
+        "jump_boost",
+        1
+      ],
+      [
+        "slow_falling",
+        0
+      ]
+    ],
+    "primary": {
+      "type": "dash",
+      "label": "Ricochet Run",
+      "cooldown": 3,
+      "damage": 8,
+      "force": 3.5,
+      "particle": "minecraft:endrod"
+    },
+    "secondary": {
+      "type": "swap",
+      "label": "Flipper",
+      "cooldown": 6,
+      "range": 32
+    },
+    "unlock": {
+      "tier": "Rookie",
+      "kills": {
+        "zombie": 25
+      },
+      "items": {
+        "iron_ingot": 32
+      }
+    }
+  },
+  {
     "id": "cinderwing",
     "name": "Cinderwing",
     "tagline": "A firefighter who came out of the blaze with wings of flame",
@@ -1423,6 +1651,270 @@ export const HEROES = [
       },
       "items": {
         "blaze_rod": 16
+      }
+    }
+  },
+  {
+    "id": "hailmary",
+    "name": "Hailstorm Hettie",
+    "tagline": "Brings her own weather to arguments",
+    "colors": [
+      "#2b6a8f",
+      "#d6f4ff",
+      "#6fd3ff"
+    ],
+    "emblem": "star",
+    "mask": "domino",
+    "passives": [
+      [
+        "resistance",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "meteor",
+      "label": "Hail Drop",
+      "cooldown": 9,
+      "damage": 12,
+      "radius": 5,
+      "range": 40,
+      "fire": 0,
+      "particle": "minecraft:snowflake_particle"
+    },
+    "secondary": {
+      "type": "shield",
+      "label": "Frost Coat",
+      "cooldown": 25,
+      "duration": 10
+    },
+    "unlock": {
+      "tier": "Veteran",
+      "kills": {
+        "creeper": 40
+      },
+      "items": {
+        "redstone_block": 16
+      }
+    }
+  },
+  {
+    "id": "chainmo",
+    "name": "Chainbreaker Mo",
+    "tagline": "Escaped every lock, then kept the chains",
+    "colors": [
+      "#3b3b3f",
+      "#c98b3b",
+      "#e8e4da"
+    ],
+    "emblem": "ring",
+    "mask": "open",
+    "passives": [
+      [
+        "strength",
+        1
+      ],
+      [
+        "resistance",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "yank",
+      "label": "Chain Haul",
+      "cooldown": 4,
+      "damage": 5,
+      "range": 24,
+      "particle": "minecraft:critical_hit_emitter"
+    },
+    "secondary": {
+      "type": "smash",
+      "label": "Link Slam",
+      "cooldown": 7,
+      "damage": 10,
+      "radius": 6,
+      "push": 1.6,
+      "particle": "minecraft:critical_hit_emitter"
+    },
+    "unlock": {
+      "tier": "Veteran",
+      "kills": {
+        "drowned": 40
+      },
+      "items": {
+        "prismarine_crystals": 32
+      }
+    }
+  },
+  {
+    "id": "switchback",
+    "name": "Switchback",
+    "tagline": "Never where you left them",
+    "colors": [
+      "#0f4c3a",
+      "#f2c14e",
+      "#f78154"
+    ],
+    "emblem": "wing",
+    "mask": "domino",
+    "passives": [
+      [
+        "speed",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "swap",
+      "label": "Trade Places",
+      "cooldown": 6,
+      "range": 32
+    },
+    "secondary": {
+      "type": "dash",
+      "label": "Cut Corner",
+      "cooldown": 3,
+      "damage": 8,
+      "force": 3.5,
+      "particle": "minecraft:electric_spark_particle"
+    },
+    "unlock": {
+      "tier": "Veteran",
+      "kills": {
+        "witch": 40
+      },
+      "items": {
+        "glowstone": 48
+      }
+    }
+  },
+  {
+    "id": "starling",
+    "name": "Starling",
+    "tagline": "Moves like a whole flock",
+    "colors": [
+      "#2e294e",
+      "#1b998b",
+      "#f46036"
+    ],
+    "emblem": "wing",
+    "mask": "domino",
+    "passives": [
+      [
+        "speed",
+        1
+      ],
+      [
+        "slow_falling",
+        0
+      ]
+    ],
+    "primary": {
+      "type": "barrage",
+      "label": "Flock Strike",
+      "cooldown": 8,
+      "damage": 7,
+      "radius": 14,
+      "targets": 5,
+      "particle": "minecraft:endrod"
+    },
+    "secondary": {
+      "type": "blink",
+      "label": "Murmuration",
+      "cooldown": 4,
+      "range": 22
+    },
+    "unlock": {
+      "tier": "Veteran",
+      "kills": {
+        "blaze": 40
+      },
+      "items": {
+        "blaze_rod": 20
+      }
+    }
+  },
+  {
+    "id": "rumble",
+    "name": "Rumble Rafferty",
+    "tagline": "A drummer you feel in your teeth",
+    "colors": [
+      "#6a040f",
+      "#faa307",
+      "#ffffff"
+    ],
+    "emblem": "ring",
+    "mask": "open",
+    "passives": [
+      [
+        "strength",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "launch",
+      "label": "Downbeat",
+      "cooldown": 10,
+      "damage": 5,
+      "radius": 7,
+      "particle": "minecraft:critical_hit_emitter"
+    },
+    "secondary": {
+      "type": "frenzy",
+      "label": "Drum Roll",
+      "cooldown": 30,
+      "duration": 12
+    },
+    "unlock": {
+      "tier": "Veteran",
+      "kills": {
+        "stray": 40
+      },
+      "items": {
+        "amethyst_shard": 48
+      }
+    }
+  },
+  {
+    "id": "magpie",
+    "name": "Magpie",
+    "tagline": "If it shines, it is already gone",
+    "colors": [
+      "#111111",
+      "#f8f9fa",
+      "#00b4d8"
+    ],
+    "emblem": "diamond",
+    "mask": "domino",
+    "passives": [
+      [
+        "speed",
+        1
+      ],
+      [
+        "night_vision",
+        0
+      ]
+    ],
+    "primary": {
+      "type": "yank",
+      "label": "Snatch",
+      "cooldown": 4,
+      "damage": 5,
+      "range": 24,
+      "particle": "minecraft:endrod"
+    },
+    "secondary": {
+      "type": "swap",
+      "label": "Sleight",
+      "cooldown": 6,
+      "range": 32
+    },
+    "unlock": {
+      "tier": "Veteran",
+      "kills": {
+        "creeper": 40
+      },
+      "items": {
+        "redstone_block": 16
       }
     }
   },
@@ -2262,6 +2754,285 @@ export const HEROES = [
     }
   },
   {
+    "id": "skyfall",
+    "name": "Skyfall Imani",
+    "tagline": "She asks the sky for rocks and it obliges",
+    "colors": [
+      "#1b1f3b",
+      "#ff7b00",
+      "#ffe8a3"
+    ],
+    "emblem": "star",
+    "mask": "full",
+    "passives": [
+      [
+        "fire_resistance",
+        0
+      ],
+      [
+        "night_vision",
+        0
+      ]
+    ],
+    "primary": {
+      "type": "meteor",
+      "label": "Falling Star",
+      "cooldown": 9,
+      "damage": 12,
+      "radius": 5,
+      "range": 40,
+      "fire": 4,
+      "particle": "minecraft:basic_flame_particle"
+    },
+    "secondary": {
+      "type": "leap",
+      "label": "Launch Off",
+      "cooldown": 6,
+      "force": 1.6,
+      "up": 1.2
+    },
+    "unlock": {
+      "tier": "Elite",
+      "kills": {
+        "enderman": 55
+      },
+      "items": {
+        "diamond_block": 5
+      }
+    }
+  },
+  {
+    "id": "overclock",
+    "name": "Overclock Oda",
+    "tagline": "Runs her own nervous system too fast",
+    "colors": [
+      "#101010",
+      "#00f5d4",
+      "#f15bb5"
+    ],
+    "emblem": "bolt",
+    "mask": "full",
+    "passives": [
+      [
+        "haste",
+        1
+      ],
+      [
+        "speed",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "frenzy",
+      "label": "Overclock",
+      "cooldown": 30,
+      "duration": 12
+    },
+    "secondary": {
+      "type": "barrage",
+      "label": "Spark Burst",
+      "cooldown": 8,
+      "damage": 7,
+      "radius": 14,
+      "targets": 5,
+      "particle": "minecraft:electric_spark_particle"
+    },
+    "unlock": {
+      "tier": "Elite",
+      "kills": {
+        "wither_skeleton": 55
+      },
+      "items": {
+        "obsidian": 64
+      }
+    }
+  },
+  {
+    "id": "thornknight",
+    "name": "Thorn Knight",
+    "tagline": "Sworn to a garden that no longer exists",
+    "colors": [
+      "#1b4332",
+      "#95d5b2",
+      "#d00000"
+    ],
+    "emblem": "leaf",
+    "mask": "full",
+    "passives": [
+      [
+        "resistance",
+        1
+      ],
+      [
+        "strength",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "yank",
+      "label": "Vine Lash",
+      "cooldown": 4,
+      "damage": 5,
+      "range": 24,
+      "particle": "minecraft:villager_happy"
+    },
+    "secondary": {
+      "type": "frenzy",
+      "label": "Green Oath",
+      "cooldown": 30,
+      "duration": 12
+    },
+    "unlock": {
+      "tier": "Elite",
+      "kills": {
+        "vindicator": 55
+      },
+      "items": {
+        "emerald_block": 24
+      }
+    }
+  },
+  {
+    "id": "duchessdusk",
+    "name": "Duchess Dusk",
+    "tagline": "Hosts parties that end at midnight",
+    "colors": [
+      "#240046",
+      "#ff9e00",
+      "#e0aaff"
+    ],
+    "emblem": "sun",
+    "mask": "domino",
+    "passives": [
+      [
+        "night_vision",
+        0
+      ],
+      [
+        "speed",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "barrage",
+      "label": "Last Dance",
+      "cooldown": 8,
+      "damage": 7,
+      "radius": 14,
+      "targets": 5,
+      "particle": "minecraft:endrod"
+    },
+    "secondary": {
+      "type": "swap",
+      "label": "Change Partners",
+      "cooldown": 6,
+      "range": 32
+    },
+    "unlock": {
+      "tier": "Elite",
+      "kills": {
+        "ghast": 55
+      },
+      "items": {
+        "ghast_tear": 8
+      }
+    }
+  },
+  {
+    "id": "boilerplate",
+    "name": "Boilerplate",
+    "tagline": "A steam suit with someone inside, probably",
+    "colors": [
+      "#6c584c",
+      "#adc178",
+      "#dde5b6"
+    ],
+    "emblem": "ring",
+    "mask": "full",
+    "passives": [
+      [
+        "resistance",
+        1
+      ],
+      [
+        "strength",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "launch",
+      "label": "Pressure Vent",
+      "cooldown": 10,
+      "damage": 5,
+      "radius": 7,
+      "particle": "minecraft:basic_flame_particle"
+    },
+    "secondary": {
+      "type": "meteor",
+      "label": "Mortar Shot",
+      "cooldown": 9,
+      "damage": 12,
+      "radius": 5,
+      "range": 40,
+      "fire": 0,
+      "particle": "minecraft:critical_hit_emitter"
+    },
+    "unlock": {
+      "tier": "Elite",
+      "kills": {
+        "enderman": 55
+      },
+      "items": {
+        "diamond_block": 5
+      }
+    }
+  },
+  {
+    "id": "auroraking",
+    "name": "Aurora Ranger",
+    "tagline": "Patrols where the sky glows",
+    "colors": [
+      "#023e8a",
+      "#80ffdb",
+      "#ffafcc"
+    ],
+    "emblem": "star",
+    "mask": "open",
+    "passives": [
+      [
+        "night_vision",
+        0
+      ],
+      [
+        "resistance",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "barrage",
+      "label": "Northern Lights",
+      "cooldown": 8,
+      "damage": 7,
+      "radius": 14,
+      "targets": 5,
+      "particle": "minecraft:endrod"
+    },
+    "secondary": {
+      "type": "flight",
+      "label": "Glow Trail",
+      "cooldown": 1
+    },
+    "unlock": {
+      "tier": "Elite",
+      "kills": {
+        "wither_skeleton": 55
+      },
+      "items": {
+        "obsidian": 64
+      }
+    }
+  },
+  {
     "id": "graveclock",
     "name": "Graveclock",
     "tagline": "A watchmaker who owes time a debt",
@@ -2804,6 +3575,155 @@ export const HEROES = [
       },
       "items": {
         "nether_star": 2
+      }
+    }
+  },
+  {
+    "id": "cometkeeper",
+    "name": "Comet Keeper",
+    "tagline": "Tends a small comet like a pet",
+    "colors": [
+      "#14213d",
+      "#fca311",
+      "#e5e5e5"
+    ],
+    "emblem": "sun",
+    "mask": "full",
+    "passives": [
+      [
+        "night_vision",
+        0
+      ],
+      [
+        "slow_falling",
+        0
+      ]
+    ],
+    "primary": {
+      "type": "meteor",
+      "label": "Comet Fall",
+      "cooldown": 9,
+      "damage": 12,
+      "radius": 5,
+      "range": 40,
+      "fire": 6,
+      "particle": "minecraft:endrod"
+    },
+    "secondary": {
+      "type": "flight",
+      "label": "Tail Ride",
+      "cooldown": 1
+    },
+    "unlock": {
+      "tier": "Legend",
+      "kills": {
+        "ah:mothermire": 1
+      },
+      "items": {
+        "netherite_ingot": 3
+      }
+    }
+  },
+  {
+    "id": "cataclysm",
+    "name": "Cataclysm Kid",
+    "tagline": "Twelve years old and extremely grounded",
+    "colors": [
+      "#370617",
+      "#dc2f02",
+      "#ffba08"
+    ],
+    "emblem": "flame",
+    "mask": "open",
+    "passives": [
+      [
+        "fire_resistance",
+        0
+      ],
+      [
+        "resistance",
+        1
+      ],
+      [
+        "strength",
+        1
+      ]
+    ],
+    "primary": {
+      "type": "meteor",
+      "label": "Doomfall",
+      "cooldown": 9,
+      "damage": 12,
+      "radius": 5,
+      "range": 40,
+      "fire": 8,
+      "particle": "minecraft:basic_flame_particle"
+    },
+    "secondary": {
+      "type": "launch",
+      "label": "Tantrum",
+      "cooldown": 10,
+      "damage": 5,
+      "radius": 7,
+      "particle": "minecraft:basic_flame_particle"
+    },
+    "unlock": {
+      "tier": "Legend",
+      "kills": {
+        "ah:cindercolossus": 1
+      },
+      "items": {
+        "nether_star": 2
+      }
+    }
+  },
+  {
+    "id": "paradox",
+    "name": "Paradox",
+    "tagline": "Met themselves once and did not get along",
+    "colors": [
+      "#f8f9fa",
+      "#212529",
+      "#7b2cbf"
+    ],
+    "emblem": "ring",
+    "mask": "full",
+    "passives": [
+      [
+        "resistance",
+        1
+      ],
+      [
+        "speed",
+        1
+      ],
+      [
+        "regeneration",
+        0
+      ]
+    ],
+    "primary": {
+      "type": "swap",
+      "label": "Cause and Effect",
+      "cooldown": 6,
+      "range": 32
+    },
+    "secondary": {
+      "type": "barrage",
+      "label": "Every Timeline",
+      "cooldown": 8,
+      "damage": 7,
+      "radius": 14,
+      "targets": 5,
+      "particle": "minecraft:endrod"
+    },
+    "unlock": {
+      "tier": "Legend",
+      "kills": {
+        "ah:clockworkjudge": 1
+      },
+      "items": {
+        "echo_shard": 16
       }
     }
   }
