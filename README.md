@@ -16,7 +16,7 @@ packs in your world's settings. Needs Minecraft 1.21.90 or newer.
 
 Threadrunner can also climb walls: face the wall and hold jump.
 
-Powers hit mobs, not players or villagers.
+Powers hit mobs, not players, villagers, your tamed pets or your summoned helpers.
 
 ## Villain bosses
 Craft a signal at a crafting table (any arrangement), hold it and use it, or find the villain's

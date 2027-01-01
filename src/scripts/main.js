@@ -35,7 +35,9 @@ function stow(player, stack) {
 function ensureItem(player, typeId) {
   const box = player.getComponent("minecraft:inventory").container;
   for (let i = 0; i < box.size; i++) if (box.getItem(i)?.typeId === typeId) return;
-  stow(player, new ItemStack(typeId));
+  const stack = new ItemStack(typeId);
+  stack.keepOnDeath = true;
+  stow(player, stack);
 }
 
 function clearPowers(player, hero) {
@@ -199,10 +201,12 @@ function along(from, dir, distance) {
   return { x: from.x + dir.x * distance, y: from.y + dir.y * distance, z: from.z + dir.z * distance };
 }
 
-function nearby(player, radius) {
-  return player.dimension.getEntities({ location: player.location, maxDistance: radius, excludeTypes: IGNORE,
-    excludeTags: [ALLY] });
+function foes(dimension, location, radius) {
+  return dimension.getEntities({ location, maxDistance: radius, excludeTypes: IGNORE,
+    excludeTags: [ALLY], excludeFamilies: ["inanimate"] }).filter((e) => !e.getComponent("minecraft:is_tamed"));
 }
+
+const nearby = (player, radius) => foes(player.dimension, player.location, radius);
 
 function hurt(target, amount, player) {
   target.applyDamage(amount, { cause: "entityAttack", damagingEntity: player });
@@ -215,7 +219,8 @@ function shove(target, from, strength, up) {
 }
 
 function firstTarget(player, range) {
-  return player.getEntitiesFromViewDirection({ maxDistance: range, excludeTypes: IGNORE, excludeTags: [ALLY] })[0];
+  return player.getEntitiesFromViewDirection({ maxDistance: range, excludeTypes: IGNORE, excludeTags: [ALLY],
+    excludeFamilies: ["inanimate"] }).find((hit) => !hit.entity.getComponent("minecraft:is_tamed"));
 }
 
 function beam(player, ability, length) {
@@ -242,7 +247,7 @@ const ABILITIES = {
     if (!at) return false;
     for (let y = 12; y >= 0; y -= 0.8) particle(player.dimension, a.particle, { x: at.x, y: at.y + y, z: at.z });
     particle(player.dimension, "minecraft:large_explosion", at);
-    for (const e of player.dimension.getEntities({ location: at, maxDistance: a.radius, excludeTypes: IGNORE, excludeTags: [ALLY] })) {
+    for (const e of foes(player.dimension, at, a.radius)) {
       hurt(e, a.damage, player);
       if (e.isValid && a.fire) e.setOnFire(a.fire, true);
     }
@@ -483,15 +488,16 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
 
 // Count defeats for unlock challenges.
 world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
-  const killer = damageSource.damagingEntity;
-  if (killer?.typeId !== "minecraft:player") return;
   let mob;
   try { mob = deadEntity.typeId.replace("minecraft:", ""); } catch { return; }
   mob = mob.replace("_v2", "");
   if (!HUNTED.has(mob)) return;
-  // everyone who was in a boss fight gets the credit, not just the last hit
-  const credited = mob.startsWith("ah:")
-    ? killer.dimension.getPlayers({ location: killer.location, maxDistance: 48 }) : [killer];
+  const killer = damageSource.damagingEntity;
+  // everyone who was in a boss fight gets the credit, whatever landed the last hit
+  let credited = killer?.typeId === "minecraft:player" ? [killer] : [];
+  if (mob.startsWith("ah:")) {
+    try { credited = deadEntity.dimension.getPlayers({ location: deadEntity.location, maxDistance: 48 }); } catch { /* gone */ }
+  }
   for (const p of credited) p.setDynamicProperty(`ah:kills:${mob}`, read(p, `ah:kills:${mob}`) + 1);
 });
 
@@ -499,6 +505,11 @@ world.afterEvents.playerSpawn.subscribe(({ player }) => {
   if (player.getDynamicProperty("ah:welcomed")) return;
   player.setDynamicProperty("ah:welcomed", true);
   ensureItem(player, "ah:dossier");
+});
+
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
+  flying.delete(deadEntity.id);
+  history.delete(deadEntity.id);
 });
 
 world.afterEvents.playerLeave.subscribe(({ playerId }) => {

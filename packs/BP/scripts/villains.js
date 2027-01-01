@@ -1,5 +1,5 @@
 // Boss behaviour: special moves on a timer, and an enraged phase below half health.
-import { world, system, GameMode } from "@minecraft/server";
+import { world, system, GameMode, Difficulty } from "@minecraft/server";
 import { VILLAINS } from "./villaindata.js";
 
 const BY_TYPE = new Map(VILLAINS.map((v) => [`ah:${v.id}`, v]));
@@ -96,6 +96,10 @@ const MOVES = {
 export function summonVillain(player, typeId) {
   const villain = VILLAINS.find((v) => `ah:${v.id}_signal` === typeId);
   if (!villain) return false;
+  if (world.getDifficulty() === Difficulty.Peaceful) {
+    player.sendMessage("§cVillains cannot appear on Peaceful. Your signal was not used.");
+    return true;
+  }
   const dir = player.getViewDirection(), flat = Math.hypot(dir.x, dir.z) || 1;
   const at = { x: player.location.x + (dir.x / flat) * 6, y: player.location.y + 1, z: player.location.z + (dir.z / flat) * 6 };
   try {
