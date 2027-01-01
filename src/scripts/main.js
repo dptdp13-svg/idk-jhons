@@ -153,6 +153,7 @@ async function openDossier(player) {
 const HELP = [
   "§6Getting a hero§r", "Pick a tier, then a hero, to see its challenge. Defeat the mobs, carry the items and claim.", "",
   "§6Using powers§r", "Suit up, then use the Power Core. Sneak and use it for the second power.", "",
+  "§6Flying§r", "Look where you want to go. Sneak to hover, and sneak-use to attack from the air. Look straight down and sneak-use to land.", "",
   "§6Villains§r", "Walk into a lair, or craft a signal. Legend heroes each need a villain beaten.", "",
   "§6Places to explore§r", "Outposts, craters, training courses, labs and halls of heroes all hold loot.",
 ].join("\n");
@@ -453,7 +454,7 @@ const ABILITIES = {
       player.onScreenDisplay.setActionBar("Flight off");
     } else {
       flying.add(player.id);
-      player.onScreenDisplay.setActionBar("Flight on: look to steer, sneak to hover");
+      player.onScreenDisplay.setActionBar("Flight on: sneak to hover. Look straight down and sneak-use to land");
     }
     return true;
   },
@@ -465,7 +466,10 @@ function usePower(player) {
     player.onScreenDisplay.setActionBar("Suit up with the Hero Dossier first");
     return;
   }
-  const slot = player.isSneaking ? "secondary" : "primary";
+  // Hovering flyers are sneaking, so there sneak-use fires the first power; looking
+  // straight down while doing it lands.
+  const hovering = flying.has(player.id) && player.isSneaking && player.getViewDirection().y > -0.9;
+  const slot = player.isSneaking && !hovering ? "secondary" : "primary";
   const ability = hero[slot];
   const key = `${player.id}:${slot}:${hero.id}`;
   const wait = (cooldowns.get(key) ?? 0) - system.currentTick;

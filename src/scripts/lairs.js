@@ -101,9 +101,11 @@ function* construct(dimension, at, kind) {
     if (++count % 40 === 0) yield;
   }
   const where = { x: at.x + CHEST.x, y: at.y + CHEST.y, z: at.z + CHEST.z };
-  dimension.setBlockType(where, "minecraft:chest");
-  const box = dimension.getBlock(where).getComponent("minecraft:inventory").container;
-  for (const [item, amount] of loot(kind)) box.addItem(new ItemStack(item, amount));
+  try {
+    dimension.setBlockType(where, "minecraft:chest");
+    const box = dimension.getBlock(where).getComponent("minecraft:inventory").container;
+    for (const [item, amount] of loot(kind)) box.addItem(new ItemStack(item, amount));
+  } catch (error) { console.warn(`lair ${kind}: chest not placed: ${error}`); } // walked out of range
 }
 
 const COMPASS = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"];
