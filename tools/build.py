@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, PACKS, DIST = ROOT / "src", ROOT / "packs", ROOT / "dist"
 BP, RP = PACKS / "BP", PACKS / "RP"
 NS = "ah"
-VERSION = [0, 11, 7]
+VERSION = [0, 12, 0]
 ENGINE = [1, 21, 90]
 PIECES = {  # suffix: (label, slot, protection, geometry, layer variable, texture layer)
     "helmet": ("Mask", "slot.armor.head", 2, "helmet", "helmet_layer_visible", 1),

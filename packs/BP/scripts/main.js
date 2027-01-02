@@ -167,7 +167,10 @@ async function showTracker(player) {
   const name = (kind) => PLACES[kind]?.name ?? VILLAINS.find((v) => v.id === kind).name;
   const lines = player.dimension.id !== "minecraft:overworld" ? ["Lairs are only in the overworld."]
     : nearestSites(player).map((s) =>
-      `§6${name(s.kind)}§r${s.built ? " §a(built)§r" : ""}\n  ${s.distance} blocks ${s.direction}  (x ${s.x}, z ${s.z})`);
+      `§6${name(s.kind)}§r${s.built ? " §a(built)§r" : ""}` +
+      `${read(player, `ah:kills:ah:${s.kind}`) ? " §2(beaten)§r" : ""}\n  ${s.distance} blocks ${s.direction}  (x ${s.x}, z ${s.z})`);
+  const beaten = VILLAINS.filter((v) => read(player, `ah:kills:ah:${v.id}`)).length;
+  lines.unshift(`Villains beaten: ${beaten}/${VILLAINS.length}\n`);
   const note = "\n\nSites not marked built may not appear if the ground there is unsuitable.";
   const reply = await new ActionFormData().title("Villain tracker").body(lines.join("\n") + note).button("Back").show(player);
   if (reply.selection === 0) return openDossier(player);

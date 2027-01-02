@@ -14,7 +14,7 @@ export const Difficulty = { Peaceful: 'Peaceful' };
 export class ItemStack { constructor(typeId) { this.typeId = typeId; } }
 export const GameMode = { Creative: 'Creative', Spectator: 'Spectator' };
 export const ItemLockMode = { slot: "slot" };
-export const answers = []; export class ActionFormData { title(){return this} body(){return this} button(){return this} async show(){return answers.length ? {selection: answers.shift()} : {canceled:true}} }
+export const answers = []; export const bodies = []; export class ActionFormData { title(){return this} body(t){bodies.push(t);return this} button(){return this} async show(){return answers.length ? {selection: answers.shift()} : {canceled:true}} }
 `;
 writeFileSync("sim/stub.mjs", stub);
 writeFileSync("sim/main.mjs", readFileSync("main.js", "utf8").replaceAll('"@minecraft/server-ui"', '"./stub.mjs"').replaceAll('"@minecraft/server"', '"./stub.mjs"').replace('"./roster.js"', '"./roster.mjs"').replace('"./villaindata.js"', '"./villaindata.mjs"').replace('"./villains.js"', '"./villains.mjs"').replace('"./lairs.js"', '"./lairs.mjs"'));
@@ -189,3 +189,13 @@ assert.equal(active.resistance.amplifier, 3);
 delete active.resistance; beat();
 assert.equal(active.resistance.duration, 300);
 console.log("boosts survive passives OK:", tough.name);
+
+// the tracker counts and marks beaten villains
+props["ah:kills:ah:ironmaw"] = 1; player.location = p0; dim.id = "minecraft:overworld";
+s.bodies.length = 0; s.answers.length = 0; s.answers.push(5);
+s.handlers.use({ source: player, itemStack: { typeId: "ah:dossier" } }); await tick();
+const seen = s.bodies.find((b) => b.startsWith("Villains beaten"));
+assert(seen, "tracker body missing");
+assert(seen.startsWith("Villains beaten: 1/10"));
+assert(/Ironmaw[^\n]*\(beaten\)/.test(seen) || !seen.includes("Ironmaw"));
+console.log("tracker shows beaten villains OK");
