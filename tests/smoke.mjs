@@ -22,7 +22,7 @@ for (const f of ["villains","villaindata","lairs","layouts"]) writeFileSync(`sim
 writeFileSync("sim/roster.mjs", readFileSync("roster.js", "utf8"));
 const s = await import("./sim/stub.mjs"); await import("./sim/main.mjs"); const { HEROES } = await import("./sim/roster.mjs");
 const p0 = { x: 0, y: 64, z: 0 };
-const mob = { location: { x: 2, y: 64, z: 2 }, isValid: true, tryTeleport: () => true, getComponent: (n) => (n === "minecraft:health" ? {} : undefined), applyDamage(){}, applyKnockback(){}, addEffect(){}, setOnFire(){} };
+const mob = { location: { x: 2, y: 64, z: 2 }, isValid: true, tryTeleport: () => true, hasTag: () => false, getComponent: (n) => (n === "minecraft:health" ? {} : undefined), applyDamage(){}, applyKnockback(){}, addEffect(){}, setOnFire(){} };
 const dim = { id: "overworld", spawnParticle(){}, spawnEntity: () => ({ ...mob, remove(){}, addTag(){}, setDynamicProperty(){}, hasTag: () => true, getComponent: () => ({ tame(){} }) }), spawnItem(){}, getEntities: () => [mob], getPlayers: () => [player] };
 let gear = {}, bag = [];
 const player = { id: "1", typeId: "minecraft:player", isSneaking: false, location: p0, dimension: dim,
@@ -199,3 +199,14 @@ assert(seen, "tracker body missing");
 assert(seen.startsWith("Villains beaten: 1/10"));
 assert(/Ironmaw[^\n]*\(beaten\)/.test(seen) || !seen.includes("Ironmaw"));
 console.log("tracker shows beaten villains OK");
+
+// healing reaches summoned helpers and pets, never wild mobs
+const medic = HEROES.find((h) => h.primary.type === "heal" || h.secondary.type === "heal");
+gear = Object.fromEntries([["Head","helmet"],["Chest","chest"],["Legs","legs"],["Feet","boots"]].map(([k, v]) => [k, { typeId: `ah:${medic.id}_${v}` }]));
+const healed = [];
+const creature = (name, tagged, tamed) => ({ ...mob, hasTag: () => tagged, getComponent: (n) => (n === "minecraft:is_tamed" && tamed ? {} : undefined), addEffect: () => healed.push(name) });
+dim.getEntities = () => [creature("helper", true, false), creature("pet", false, true), creature("wild", false, false)];
+dim.getPlayers = () => []; player.isSneaking = medic.secondary.type === "heal"; s.system.currentTick += 100000;
+s.handlers.use({ source: player, itemStack: { typeId: "ah:power" } });
+assert.deepEqual(healed, ["helper", "pet"]);
+console.log("healing helpers OK:", medic.name);

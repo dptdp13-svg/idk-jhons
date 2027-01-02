@@ -432,7 +432,9 @@ const ABILITIES = {
   },
   heal(player, a) {
     const allies = player.dimension.getPlayers({ location: player.location, maxDistance: a.radius });
-    for (const p of allies) p.addEffect("regeneration", 100, { amplifier: 2 });
+    const helpers = player.dimension.getEntities({ location: player.location, maxDistance: a.radius, excludeTypes: ["minecraft:player"] })
+      .filter((e) => e.hasTag(ALLY) || e.getComponent("minecraft:is_tamed"));
+    for (const e of [...allies, ...helpers]) e.addEffect("regeneration", 100, { amplifier: 2 });
     player.playSound("random.orb");
     return true;
   },
