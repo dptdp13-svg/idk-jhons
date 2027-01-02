@@ -128,9 +128,11 @@ system.runInterval(() => {
       const enraged = health.currentValue < health.effectiveMax / 2;
       if (enraged) boss.addEffect("speed", 200, { amplifier: 1 });
       const index = turn.get(boss.id) ?? 0;
-      MOVES[villain.moves[index % villain.moves.length]](boss, targets, villain);
+      // book the next move first, so a move that fails is not retried every second
       turn.set(boss.id, index + 1);
       ready.set(boss.id, system.currentTick + villain.cooldown * (enraged ? 12 : 20));
+      try { MOVES[villain.moves[index % villain.moves.length]](boss, targets, villain); }
+      catch (error) { console.warn(`${villain.id}: ${error}`); }
     }
   }
 }, 20);

@@ -165,3 +165,14 @@ assert.equal(count(), was + 1);
 s.handlers.die({ deadEntity: burnt("z4"), damageSource: { damagingEntity: helper(false) } });
 assert.equal(count(), was + 1);
 console.log("helper kills counted OK");
+
+// lightning is refused at your own feet and allowed at range
+const storm = HEROES.find((h) => h.primary.type === "lightning" || h.secondary.type === "lightning");
+assert(storm);
+gear = Object.fromEntries([["Head","helmet"],["Chest","chest"],["Legs","legs"],["Feet","boots"]].map(([k, v]) => [k, { typeId: `ah:${storm.id}_${v}` }]));
+const struck = []; const spawn = dim.spawnEntity; dim.spawnEntity = (id) => { struck.push(id); return spawn(id); };
+player.location = p0; player.isSneaking = storm.secondary.type === "lightning";
+const aim = (at) => { struck.length = 0; s.system.currentTick += 100000; player.getEntitiesFromViewDirection = () => [{ entity: { ...mob, location: at }, distance: 1 }]; s.handlers.use({ source: player, itemStack: { typeId: "ah:power" } }); };
+aim({ x: 1, y: 64, z: 1 }); assert.deepEqual(struck, []);
+aim({ x: 20, y: 64, z: 0 }); assert.deepEqual(struck, ["minecraft:lightning_bolt"]);
+console.log("lightning range OK:", storm.name);

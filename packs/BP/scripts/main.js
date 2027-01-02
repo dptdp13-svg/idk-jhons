@@ -437,6 +437,11 @@ const ABILITIES = {
     const target = firstTarget(player, a.range)?.entity.location
       ?? player.getBlockFromViewDirection({ maxDistance: a.range })?.block.location;
     if (!target) return false;
+    const me = player.location;
+    if (Math.hypot(target.x - me.x, target.y - me.y, target.z - me.z) < 5) {
+      player.onScreenDisplay.setActionBar("Too close to call lightning");
+      return false; // a bolt this near would hit you
+    }
     player.dimension.spawnEntity("minecraft:lightning_bolt", target);
     return true;
   },
