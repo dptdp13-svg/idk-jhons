@@ -564,7 +564,10 @@ system.runInterval(() => {
       continue;
     }
     for (const [effect, amplifier] of /** @type {[string, number][]} */ (hero.passives)) {
-      // 300 ticks, refreshed every second, so night vision never flickers
+      // Never weaken a stronger boost (shield, frenzy, a potion), and only top up near
+      // the end: night vision flickers under 200 ticks.
+      const now = player.getEffect(effect);
+      if (now && (now.amplifier > amplifier || (now.amplifier === amplifier && now.duration > 220))) continue;
       player.addEffect(effect, 300, { amplifier, showParticles: false });
     }
     if (hero.secondary.type === "rewind") {

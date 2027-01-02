@@ -31,7 +31,7 @@ const player = { id: "1", typeId: "minecraft:player", isSneaking: false, locatio
     : { container: { size: bag.length, getItem: (i) => bag[i], addItem: (x) => { bag.push(x); } } },
   getViewDirection: () => ({ x: 0, y: 0, z: 1 }), getHeadLocation: () => ({ x: 0, y: 65.6, z: 0 }),
   getEntitiesFromViewDirection: () => [{ entity: mob, distance: 3 }], getBlockFromViewDirection: () => ({ block: { x: 0, y: 66, z: 12, location: { x: 0, y: 66, z: 12 } } }),
-  applyKnockback(){}, tryTeleport: () => true, teleport(){}, playSound(){}, sendMessage(){}, addEffect(){}, removeEffect(){},
+  applyKnockback(){}, tryTeleport: () => true, teleport(){}, playSound(){}, sendMessage(){}, addEffect(){}, removeEffect(){}, getEffect(){},
   onScreenDisplay: { setActionBar(){} } };
 s.players.push(player);
 for (const id of ["overworld","nether","the_end"]) s.dims[id] = { getEntities: () => [], getPlayers: () => [] };
@@ -176,3 +176,16 @@ const aim = (at) => { struck.length = 0; s.system.currentTick += 100000; player.
 aim({ x: 1, y: 64, z: 1 }); assert.deepEqual(struck, []);
 aim({ x: 20, y: 64, z: 0 }); assert.deepEqual(struck, ["minecraft:lightning_bolt"]);
 console.log("lightning range OK:", storm.name);
+
+// always-on powers must not overwrite a stronger boost, but do return afterwards
+const tough = HEROES.find((h) => h.passives.some(([e]) => e === "resistance"));
+gear = Object.fromEntries([["Head","helmet"],["Chest","chest"],["Legs","legs"],["Feet","boots"]].map(([k, v]) => [k, { typeId: `ah:${tough.id}_${v}` }]));
+const active = {}; s.players.length = 0; s.players.push(player);
+player.getEffect = (e) => active[e];
+player.addEffect = (e, duration, o = {}) => { active[e] = { duration, amplifier: o.amplifier ?? 0 }; };
+const beat = () => { for (const f of s.intervals) f(); };
+active.resistance = { duration: 100, amplifier: 3 }; beat();
+assert.equal(active.resistance.amplifier, 3);
+delete active.resistance; beat();
+assert.equal(active.resistance.duration, 300);
+console.log("boosts survive passives OK:", tough.name);
